@@ -47,6 +47,15 @@
       ]
     },
     {
+      "source": "/resumesystemforvince/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/maxxing/(.*)",
       "headers": [
         {
