@@ -22,20 +22,10 @@ const ranges = [
   [bad, "Hedge-fund data", 0, 0],
 ] as const;
 
-const odds = [
-  [good, "Red-flag due diligence", 35],
-  [good, "Bar and restaurant openings", 25],
-  [good, "Public records requests", 23],
-  [bad, "AI training environments", 13],
-  [bad, "Tariff evasion evidence", 10],
-  [bad, "Hedge-fund data", 1],
-] as const;
 
 const pct = (v: number, m: number) => `${((v / m) * 100).toFixed(2)}%`;
 const m1 = 15;
-const m2 = 40;
 const ticks1 = [0, 5, 10, 15];
-const ticks2 = [0, 10, 20, 30, 40];
 const showGroup = (rows: readonly (readonly unknown[])[], i: number) => i === 0 || rows[i][0] !== rows[i - 1][0];
 ---
 
@@ -141,33 +131,11 @@ const showGroup = (rows: readonly (readonly unknown[])[], i: number) => i === 0 
               </>
             ))}
           </div>
-          <div class="src">Source: author's research using Google AI Mode, November 2026. Estimates for a newcomer. Counterfeit monitoring and unclaimed property not estimated</div>
+          <div class="src">Source: author's rough estimates for a newcomer, November 2026. Counterfeit monitoring and unclaimed property not estimated</div>
         </figure>
 
         <h2>What to avoid</h2>
         <p>The stuff you should probably avoid is just as telling. Stuff for hedge funds is probably too big, and requires too much speed and computation to do. AI training environments just require too many resources to provide, and that's already kind of done.</p>
-
-        <figure>
-          <div class="fhead">
-            <div class="ft">Long odds</div>
-            <div class="fs">Estimated chance of earning more than $5,000 in the first year, %</div>
-          </div>
-          <div class="chart" style="--step:25%">
-            <div></div>
-            <div class="axis">{ticks2.map((t) => <span style={`left:${pct(t, m2)}`}>{t}</span>)}</div>
-            {odds.map((r, i) => (
-              <>
-                {showGroup(odds, i) && <div class="grp">{r[0]}</div>}
-                <div class="lab">{r[1]}</div>
-                <div class="trk">
-                  <div class:list={['bar', r[0] === bad && 'lt']} style={`width:${pct(r[2], m2)}`}></div>
-                  <div class="val" style={`left:${pct(r[2], m2)}`}>{r[2]}</div>
-                </div>
-              </>
-            ))}
-          </div>
-          <div class="src">Source: author's research using Google AI Mode, November 2026. Midpoints of estimated ranges for a newcomer working ten hours a week</div>
-        </figure>
 
         <p>Unclaimed property and foreclosure surplus already kind of has an industry. So does tariff evasion, so looking at people who are evading tariffs really doesn't make any sense either.<span class="end">■</span></p>
 
