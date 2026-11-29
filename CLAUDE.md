@@ -9,51 +9,29 @@ Personal website and blog for Jack Maguire. Built with Astro, hosted on Vercel, 
 * **Live site**: https://jackmaguire.org (canonical non-www; www redirects to it)
 
 ## Key directories
-* `src/content/blog/` : blog posts as Markdown files
+* `src/pages/blog/` : all new blog posts as .astro files (see Content format)
+* `src/content/blog/` : older Markdown posts (do not add new ones)
 * `src/pages/` : standalone pages (.astro files)
 * `src/components/` : Header, Footer, shared components
 * `src/styles/global.css` : global CSS (fonts, colors, base layout)
 
-## Content format decision - run this before creating any new page or post
+## Content format - always .astro (Jack's standing rule, Nov 29, 2026)
 
-When Jack asks for a new blog post, page, or piece of content, choose the format before writing anything. Ask yourself the three questions below in order and stop at the first match.
+Every new blog post, article, or page Jack asks for is an `.astro` file at `src/pages/blog/slug.astro`. No exceptions: not for pure prose, not for short posts, not for essays. Do not create new `.md` or `.mdx` posts in `src/content/blog/`, and do not ask whether to use Markdown. Existing Markdown posts stay as they are unless Jack asks to convert them.
 
-**1. Does this post need custom behavior, embedded maps, interactive elements, data-driven widgets, charts, calculators, cards, or a visual structure that cannot work as a plain text article?**
-If yes: 
-- For pure-prose essays or research posts, use Markdown in `src/content/blog/` unless there is a concrete reason not to. Plain is the default.
-- For true widgets, rankings with generated data, interactive tools, or heavy Astro expressions/components inside the flow: use `.astro` in `src/pages/blog/slug.astro`. Keep the surrounding shell as plain as the function allows. Ask before converting existing custom pages.
-- Never paste a long citation list or prose body as raw HTML `<p>`s with bare `https://` urls into a .astro.
-
-**2. Does this post need one or two reusable interactive components (a callout box, a cost card, a photo grid, a map embed) dropped inline into otherwise normal prose?**
-If yes: use `.mdx` - create it in `src/content/blog/slug.mdx`. Write prose in Markdown, import and drop in Astro components where needed. Frontmatter is identical to `.md`. MDX is already enabled in `astro.config.mjs`.
-
-**3. Is this a straight prose article: structured text, headers, blockquotes, maybe useful links, no custom behavior needed?**
-If yes: use `.md` - create it in `src/content/blog/slug.md`. Fastest to write, easiest to edit later. Fine for essays, opinion pieces, research syntheses, and most travel writing.
-
-**Default when unsure**: start with `.md`. New Markdown posts render in the plain article layout automatically.
-
-**Quick reference**:
-| Need | Format |
-|------|--------|
-| Pure prose, no special layout | `.md` |
-| Pure prose essay + citations | `.md` |
-| Prose + 1-2 components | `.mdx` |
-| Prose + a component or two | `.mdx` |
-| Custom layout, grids, cards, per-post design | `.astro` |
-
----
-
-## Adding a blog post
-Create `src/content/blog/slug-here.md` with this frontmatter:
-```markdown
----
-title: "Post Title"
-description: "One sentence summary."
-pubDate: YYYY-MM-DD
-tags: ["tag1", "tag2"]
----
+To appear on /blog, the homepage feed, RSS, and the sitemap, the file must define these consts in its frontmatter (`src/lib/standaloneBlogPosts.ts` reads them; the build fails without the first three):
+```astro
+const title = "Post Title";
+const description = "One sentence summary.";
+const pubDate = "Nov 29, 2026";
+const category = "Essays"; // optional, defaults to Interactive
 ```
-Available tags: nyc, food, books, essays, philosophy, tech, ai, travel
+
+Two ways to build the page:
+* **Plain post (default look):** wrap the content in `src/layouts/PlainStandaloneBlog.astro` (`<PlainStandaloneBlog title={title} description={description} pubDate={pubDate}>`). It includes BaseHead, Article schema, Header, and Footer.
+* **Custom look (Jack asks for a style, charts, cards, etc.):** use `BaseHead`, `Header`, and `Footer` directly with your own scoped `<style>`, plus Article JSON-LD. Example: `src/pages/blog/data-for-sale.astro`.
+
+Write prose as normal HTML (`<p>`, `<h2>`, `<a href>`). Never paste bare `https://` URLs into prose. After building, run `npm run check:indexing` to confirm the page is on /blog and in the sitemap.
 
 ## Deploying
 ```bash
@@ -88,7 +66,7 @@ Layout rules:
 * Use browser-default link styling for links.
 * Keep the visible date.
 * Do not show tags on article pages.
-* Do not show the normal header, footer, reading progress bar, author box, table of contents, related-links block, decorative backgrounds, hero image, or custom typography on plain article pages.
+* Astro articles show the normal site header and footer. Do not show the reading progress bar, author box, table of contents, related-links block, decorative backgrounds, hero image, or custom typography on plain article pages.
 * Show one minimal footer link at the bottom: `More writing`, linking to `/blog/`.
 * Keep SEO/AEO metadata: title, description, canonical URL, Article schema, RSS, sitemap inclusion, Open Graph metadata, and analytics.
 * Visible article images are text-only by default. Add images only when explicitly requested or when the post cannot work without them. OG images are allowed as metadata and should not display in the article body by default.
@@ -97,7 +75,7 @@ Layout rules:
 * Existing standalone Astro pages should be converted only when they are obviously prose-only or static-table pages. Ask before converting interactive, widget-heavy, chart, card, map, calculator, or custom data UI pages.
 
 Authoring rules:
-* Markdown is the default format for new posts.
+* `.astro` is the required format for every new post (see Content format).
 * Use plain literal titles by default.
 * A short setup is allowed, usually 2 to 5 short paragraphs or lines.
 * Use short paragraphs by default, usually 1 to 3 sentences.

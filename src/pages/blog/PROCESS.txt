@@ -1,6 +1,6 @@
 Standalone Astro blog page process
 
-Use this folder for custom blog articles that need a full Astro layout instead of the Markdown content collection.
+Use this folder for every new blog article. Per Jack (Nov 29, 2026), all new posts are .astro files here, never Markdown.
 
 Automatic listing
 
