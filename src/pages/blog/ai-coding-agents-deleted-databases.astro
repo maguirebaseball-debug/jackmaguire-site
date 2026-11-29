@@ -446,6 +446,10 @@ const pubDate = "Jun 1, 2026";
           </p>
 
           <p>
+            Long-running agents create a separate problem: context and subagent handoffs can drive token use sharply higher. I break down the causes and controls in <a href="/blog/subagents-account-for-most-token-costs-in-long-agent-runs/">my analysis of subagent token costs</a>.
+          </p>
+
+          <p>
             These questions do not depend on which model is running or which platform is hosting the agent. The control architecture is infrastructure-level. The three incidents at Replit in July 2025, Amazon Kiro in December 2025, and PocketOS in April 2026 establish that without these controls, AI coding agents operating in production-adjacent environments will execute destructive operations at machine speed.
           </p>
 

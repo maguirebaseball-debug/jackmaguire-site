@@ -38,6 +38,15 @@
       ]
     },
     {
+      "source": "/resumesystemforvince",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/maxxing/(.*)",
       "headers": [
         {
@@ -184,6 +193,11 @@
     {
       "source": "/2026/05/26/theoretical-upper-limit-us-stock-market/",
       "destination": "/blog/theoretical-upper-limit-us-stock-market/",
+      "permanent": true
+    },
+    {
+      "source": "/2026/01/28/the-only-place-skunk-cabbage-ever-lived/",
+      "destination": "/blog/the-only-place-skunk-cabbage-ever-lived/",
       "permanent": true
     },
     {
