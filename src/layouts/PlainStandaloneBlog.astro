@@ -11,15 +11,16 @@ type Props = {
 	pubDate: string;
 	datePublished?: string;
 	noindex?: boolean;
+	ogImage?: string;
 };
 
-const { title, description, pubDate, datePublished, noindex = false } = Astro.props;
+const { title, description, pubDate, datePublished, noindex = false, ogImage = '/og-default.png' } = Astro.props;
 const published = datePublished ?? pubDate;
 ---
 
 <html lang="en">
 	<head>
-		<BaseHead title={`${title} | Jack Maguire`} description={description} />
+		<BaseHead title={`${title} | Jack Maguire`} description={description} ogImage={ogImage} />
 		{noindex && <meta name="robots" content="noindex, nofollow" />}
 		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
@@ -31,7 +32,7 @@ const published = datePublished ?? pubDate;
 				"@type": "WebPage",
 				"@id": Astro.url.href
 			},
-			"image": new URL('/og-default.png', Astro.site).toString(),
+			"image": new URL(ogImage, Astro.site).toString(),
 			"author": ARTICLE_AUTHOR,
 			"publisher": { "@id": PERSON_ID },
 			"datePublished": published,
