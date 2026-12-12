@@ -1,0 +1,215 @@
+---
+import { ARTICLE_AUTHOR } from '../../lib/person';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { PERSON_ID } from '../../consts';
+
+const title = "NYC cat cafés, ranked";
+const description = "Five New York cat cafés ranked on price, cats, food, kids, rescue work, hours and reviews.";
+const pubDate = "Dec 12, 2026";
+const category = "NYC Food";
+
+const hosts: Record<string, string> = {
+  "Meow Parlour": "www.meowparlour.com",
+  "The Brooklyn Cat Cafe": "catcafebk.com",
+  "Kokoro, Lower East Side": "www.kokorocatcafe.com",
+  "Kokoro, Flushing": "www.kokorocatcafe.com",
+  "Espurresso Cat Cafe": "espurresso.com",
+};
+
+const sections = [
+  { label: "Price", title: "Cheapest to get in", sub: "Cheapest first. Minutes are what the ticket buys.", rows: [
+    { rank: "1", name: "The Brooklyn Cat Cafe", note: "$15 for 30 minutes, $12 on Thursdays†" },
+    { rank: "2", name: "Espurresso Cat Cafe", note: "$17.42 for 40 minutes" },
+    { rank: "3", name: "Kokoro, Lower East Side", note: "$22 for 40 minutes, plus tax" },
+    { rank: "3", name: "Kokoro, Flushing", note: "$22 for 40 minutes, plus tax" },
+    { rank: "5", name: "Meow Parlour", note: "$23 plus tax for 50 minutes" },
+  ] },
+  { label: "Cats", title: "Most cats to choose from", sub: "Counts change weekly as cats go home.", rows: [
+    { rank: "1", name: "The Brooklyn Cat Cafe", note: "By far the most, with a kitten room and a shy cat room†" },
+    { rank: "2", name: "Meow Parlour", note: "Roughly twenty†" },
+    { rank: "3", name: "Espurresso Cat Cafe", note: "Ten or more" },
+    { rank: "4", name: "Kokoro, Flushing", note: "Around ten†" },
+    { rank: "5", name: "Kokoro, Lower East Side", note: "No count found. It opened in November." },
+  ] },
+  { label: "Food and drink", title: "Best to eat and drink", sub: "Food and drink worth ordering on its own.", rows: [
+    { rank: "1", name: "Espurresso Cat Cafe", note: "A full café in front: coffee, crepes, egg waffles†" },
+    { rank: "2", name: "Kokoro, Lower East Side", note: "A matcha bar with single-origin Yame matcha" },
+    { rank: "3", name: "Meow Parlour", note: "Cat-shaped pastries from the sister bakery next door" },
+    { rank: "4", name: "Kokoro, Flushing", note: "Japanese bottled drinks, $4" },
+    { rank: "5", name: "The Brooklyn Cat Cafe", note: "Bottled drinks and packaged snacks, no espresso†" },
+  ] },
+  { label: "Kids", title: "Easiest with children", sub: "Who can bring a kid without a fuss.", rows: [
+    { rank: "1", name: "The Brooklyn Cat Cafe", note: "All ages, an adult with anyone under 14†" },
+    { rank: "1", name: "Espurresso Cat Cafe", note: "All ages, an adult with anyone under 14†" },
+    { rank: "3", name: "Meow Parlour", note: "Small children only in set hours: Monday 4 to 5, Saturday 11 to 12" },
+    { rank: "4", name: "Kokoro, Lower East Side", note: "Nobody under 8" },
+    { rank: "4", name: "Kokoro, Flushing", note: "Nobody under 8" },
+  ] },
+  { label: "Rescue", title: "Most tied to rescue", sub: "How much of the ticket goes to rescue.", rows: [
+    { rank: "1", name: "The Brooklyn Cat Cafe", note: "Run by a nonprofit rescue. All profits go to its rescue work." },
+    { rank: "2", name: "Meow Parlour", note: "Has its own licensed nonprofit rescue" },
+    { rank: "3", name: "Kokoro, Lower East Side", note: "Adoptable cats from Anjellicle Cats Rescue" },
+    { rank: "3", name: "Kokoro, Flushing", note: "Adoptable cats from Anjellicle Cats Rescue" },
+    { rank: "5", name: "Espurresso Cat Cafe", note: "Adoptable cats. Rescue partner not checked." },
+  ] },
+  { label: "Hours", title: "Open latest", sub: "Who is still open when your workday ends.", rows: [
+    { rank: "1", name: "Kokoro, Flushing", note: "Until 8:40, and 9:20 on Friday and Saturday" },
+    { rank: "2", name: "Espurresso Cat Cafe", note: "Until 8, and 9 from Friday to Sunday†" },
+    { rank: "3", name: "Kokoro, Lower East Side", note: "Until 8" },
+    { rank: "4", name: "Meow Parlour", note: "Until 6, and 7 on weekends" },
+    { rank: "5", name: "The Brooklyn Cat Cafe", note: "Until 7, and closed Tuesday and Wednesday" },
+  ] },
+  { label: "Reviews", title: "Best reviewed", sub: "Google stars, weighed by how many people left them.", rows: [
+    { rank: "1", name: "Espurresso Cat Cafe", note: "4.7 from a few hundred reviews†" },
+    { rank: "1", name: "Kokoro, Flushing", note: "4.7 from well over a thousand†" },
+    { rank: "3", name: "Meow Parlour", note: "4.6 from well over a thousand†" },
+    { rank: "4", name: "The Brooklyn Cat Cafe", note: "4.5 from well over a thousand†" },
+    { rank: "5", name: "Kokoro, Lower East Side", note: "4.9, but only 45 reviews. Too new to trust." },
+  ] },
+];
+
+const verdict = [
+  { rank: "1", name: "Espurresso Cat Cafe", note: "For a real coffee and a cat in the same afternoon." },
+  { rank: "2", name: "The Brooklyn Cat Cafe", note: "For the cause, the most cats and anyone with kids." },
+  { rank: "3", name: "Kokoro, Flushing", note: "For the late shift." },
+  { rank: "4", name: "Meow Parlour", note: "For the original, and the longest sit." },
+  { rank: "5", name: "Kokoro, Lower East Side", note: "For the matcha, and to check back in a few months." },
+];
+
+const hrefFor = (name: string) => `https://${hosts[name]}/`;
+---
+
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} articlePublished="2026-12-12" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: title,
+      description,
+      url: Astro.url.href,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': Astro.url.href },
+      image: new URL('/og-default.png', Astro.site).toString(),
+      author: ARTICLE_AUTHOR,
+      publisher: { '@id': PERSON_ID },
+      datePublished: '2026-12-12',
+      dateModified: '2026-12-12',
+    })} />
+    <style>
+      :global(body) { background: #D1CFC5; }
+      .wall { background: #D1CFC5; font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif; color: #3F4643; }
+      .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); box-sizing: border-box; }
+      .hero { padding: clamp(72px, 14vw, 180px) 0 clamp(64px, 10vw, 140px); }
+      .indent { margin-left: clamp(0px, 21%, 270px); min-width: 0; }
+      h1 { margin: 0; font-weight: 300; font-size: clamp(40px, 7.4vw, 92px); line-height: 1.06; letter-spacing: 0.005em; text-transform: uppercase; color: #5E6662; }
+      .intro { padding: 0 0 clamp(56px, 8vw, 110px); }
+      .intro p { margin: 0; max-width: 520px; font-size: 20px; line-height: 1.5; color: #3F4643; }
+      .date { font-size: 15px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #4F5753; margin: 0 0 18px; }
+      .sec { display: flex; flex-wrap: wrap; gap: 24px 8%; padding: 64px 0 72px; border-top: 1px solid #8E9189; }
+      .side { flex: 0 1 21%; min-width: 220px; }
+      .label { font-size: 15px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #4F5753; margin: 0 0 14px; }
+      h2 { margin: 0; font-weight: 300; font-size: 40px; line-height: 1.08; text-transform: uppercase; color: #5E6662; }
+      .list { flex: 1 1 440px; min-width: 0; }
+      .sub { font-size: 17px; line-height: 1.5; color: #4F5753; margin: 0 0 22px; }
+      ol { list-style: none; margin: 0; padding: 0; }
+      .row { display: flex; gap: 28px; align-items: baseline; padding: 14px 0; border-top: 1px solid #AEB0A8; }
+      .rank { flex: 0 0 48px; font-weight: 300; font-size: 44px; line-height: 1; color: #5E6662; }
+      .body { flex: 1 1 auto; min-width: 0; }
+      .name { font-size: 19px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+      .name a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .note { font-size: 17px; line-height: 1.45; color: #4F5753; margin-top: 2px; }
+      .bed { background: #EFEBD9; border-top: 4px solid #B39A62; margin-top: 40px; }
+      .bed .wrap { padding-top: 96px; padding-bottom: 72px; }
+      h2.big { font-size: clamp(44px, 6vw, 72px); margin-bottom: 24px; }
+      .bed .sub { max-width: 520px; margin-bottom: 48px; }
+      .bed .row { border-top-color: #B8B49F; max-width: 760px; }
+      .bed .rank { flex-basis: 64px; font-size: 60px; }
+      .bed .name { font-size: 30px; font-weight: 400; line-height: 1.1; letter-spacing: 0; }
+      .notes { margin-top: 96px; padding-top: 24px; border-top: 1px solid #B8B49F; display: flex; flex-wrap: wrap; gap: 24px 8%; font-size: 15px; line-height: 1.55; color: #4F5753; }
+      .notes div { flex: 1 1 300px; min-width: 0; }
+      .notes h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+      .notes a { color: inherit; }
+      .more { margin: 40px 0 0; font-size: 17px; }
+      .more a { color: inherit; }
+      @media (max-width: 640px) { .row { gap: 16px; } .rank { flex-basis: 36px; font-size: 34px; } .bed .rank { flex-basis: 44px; font-size: 44px; } h2 { font-size: 32px; } .bed .name { font-size: 24px; } .sec { padding: 48px 0 56px; } }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <div class="wall">
+      <div class="wrap">
+        <div class="hero">
+          <div class="indent">
+            <p class="date">{pubDate}</p>
+            <h1>{title}</h1>
+          </div>
+        </div>
+        <div class="intro">
+          <div class="indent">
+            <p>Five cat cafés in New York, ranked on seven things. First place is on top. A † means the detail came from a search answer and not the café's own site.</p>
+          </div>
+        </div>
+
+        {sections.map((s) => (
+          <section class="sec">
+            <div class="side">
+              <p class="label">{s.label}</p>
+              <h2>{s.title}</h2>
+            </div>
+            <div class="list">
+              <p class="sub">{s.sub}</p>
+              <ol>
+                {s.rows.map((r) => (
+                  <li class="row">
+                    <div class="rank">{r.rank}</div>
+                    <div class="body">
+                      <div class="name"><a href={hrefFor(r.name)}>{r.name}</a></div>
+                      <div class="note">{r.note}</div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div class="bed">
+        <div class="wrap">
+          <div class="indent">
+            <p class="label">All seven, averaged</p>
+            <h2 class="big">Overall</h2>
+            <p class="sub">Kokoro on the Lower East Side opened November 14, so its cat count and reviews are thin. Read its last place as too early to tell.</p>
+            <ol>
+              {verdict.map((v) => (
+                <li class="row">
+                  <div class="rank">{v.rank}</div>
+                  <div class="body">
+                    <div class="name">{v.name}</div>
+                    <div class="note">{v.note}</div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="notes indent">
+            <div>
+              <h3>Sources</h3>
+              Prices, hours, age rules and the rest were read on each café's own pages, on December 12, 2026: <a href={hrefFor("Meow Parlour")}>Meow Parlour</a>, <a href={hrefFor("The Brooklyn Cat Cafe")}>Brooklyn Cat Cafe</a>, <a href={hrefFor("Kokoro, Flushing")}>Kokoro</a> and <a href={hrefFor("Espurresso Cat Cafe")}>Espurresso</a>. Entries marked † came from Google AI Mode answers and were not confirmed on the café's own site.
+            </div>
+            <div>
+              <h3>Not ranked</h3>
+              Good Home Pet Adoptions in Crown Heights is closed while it moves a few doors down Franklin Avenue. Its lounge was $5 or $6 for 30 minutes†. Koneko, Little Lions and Cosmic Cat Cafe have closed.
+            </div>
+          </div>
+          <p class="more indent"><a href="/blog/">More writing</a></p>
+        </div>
+      </div>
+    </div>
+    <Footer />
+  </body>
+</html>
