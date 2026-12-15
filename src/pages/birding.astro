@@ -1,0 +1,116 @@
+---
+import { ARTICLE_AUTHOR } from '../lib/person';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { PERSON_ID } from '../consts';
+
+const title = "Birds I've Seen";
+const description = "A slideshow of 23 bird species from my photo library, each with the best photo, an approximate range map, and where and when I spotted it.";
+const pubDate = "Dec 15, 2026";
+const category = "Interactive";
+
+const slides = [
+  { file: "card_01_summary", name: "Summary" },
+  { file: "card_02_amke", name: "American Kestrel" },
+  { file: "card_03_rtha", name: "Red-tailed Hawk" },
+  { file: "card_04_hosp", name: "House Sparrow" },
+  { file: "card_05_eust", name: "European Starling" },
+  { file: "card_06_cago", name: "Canada Goose" },
+  { file: "card_07_amro", name: "American Robin" },
+  { file: "card_08_dcco", name: "Double-crested Cormorant" },
+  { file: "card_09_gbhe", name: "Great Blue Heron" },
+  { file: "card_10_musc", name: "Muscovy Duck" },
+  { file: "card_11_inpe", name: "Indian Peafowl" },
+  { file: "card_12_mute", name: "Mute Swan" },
+  { file: "card_13_grgo", name: "Greylag Goose" },
+  { file: "card_14_moor", name: "Common Moorhen" },
+  { file: "card_15_mall", name: "Mallard" },
+  { file: "card_16_hegu", name: "European Herring Gull" },
+  { file: "card_17_mand", name: "Mandarin Duck" },
+  { file: "card_18_greg", name: "Great Egret" },
+  { file: "card_19_bhgo", name: "Bar-headed Goose" },
+  { file: "card_20_eadv", name: "Eared Dove" },
+  { file: "card_21_cbmo", name: "Chalk-browed Mockingbird" },
+  { file: "card_22_ruho", name: "Rufous Hornero" },
+  { file: "card_23_bcnh", name: "Black-crowned Night Heron" },
+  { file: "card_24_cogal", name: "Common Gallinule" }
+];
+---
+
+<html lang="en">
+  <head>
+    <BaseHead title={`${title} | Jack Maguire`} description={description} ogImage="/birding/card_01_summary.jpg" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: title,
+      description,
+      url: Astro.url.href,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': Astro.url.href },
+      image: new URL('/birding/card_01_summary.jpg', Astro.site).toString(),
+      author: ARTICLE_AUTHOR,
+      publisher: { '@id': PERSON_ID },
+      datePublished: '2026-12-15',
+      dateModified: '2026-12-15',
+    })} />
+    <style>
+      :global(body) { background: #fff; color: #000; font-family: Charter, "Times New Roman", Times, serif; }
+      .birding { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+      .birding h1 { font-weight: 400; font-size: 2.25rem; line-height: 1.2; margin: 0 0 .5rem; }
+      .birding .note { margin: 0 0 1rem; color: #333; }
+      .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #0e0b08; border-radius: 6px; }
+      .track::-webkit-scrollbar { display: none; }
+      .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; }
+      .slide img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; }
+      .controls { display: flex; gap: .75rem; align-items: center; margin: .75rem 0; }
+      .controls button { font: inherit; padding: .4rem 1rem; cursor: pointer; }
+      .count { font-variant-numeric: tabular-nums; }
+      .more { margin-top: 2rem; }
+      @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main class="birding">
+      <h1>{title}</h1>
+      <p class="note">23 species from my photo library, 2017 to 2026. Range maps are approximate. Use the arrow keys or swipe.</p>
+      <div class="track" id="track" tabindex="0" aria-label="Bird slideshow">
+        {slides.map((s, i) => (
+          <div class="slide">
+            <img src={`/birding/${s.file}.jpg`} alt={i === 0 ? "Summary of 23 bird species with a map of where I spotted them" : `${s.name}, with a map of its native range and where I spotted it`} width="2160" height="2160" loading={i < 2 ? "eager" : "lazy"} decoding="async" />
+          </div>
+        ))}
+      </div>
+      <div class="controls">
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="next">Next</button>
+        <span class="count" id="count">1 / {slides.length}</span>
+        <a href="" id="full" target="_self">Full size image</a>
+      </div>
+      <p class="more"><a href="/blog/">More writing</a></p>
+    </main>
+    <Footer />
+    <script is:inline define:vars={{ files: slides.map((s) => s.file) }}>
+      const t = document.getElementById('track');
+      const idx = () => Math.round(t.scrollLeft / t.clientWidth);
+      const upd = () => {
+        const i = idx();
+        document.getElementById('count').textContent = (i + 1) + ' / ' + files.length;
+        document.getElementById('full').setAttribute('href', '/birding/' + files[i] + '.jpg');
+      };
+      const go = (k) => {
+        const i = Math.max(0, Math.min(files.length - 1, idx() + k));
+        t.children[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      };
+      document.getElementById('prev').onclick = () => go(-1);
+      document.getElementById('next').onclick = () => go(1);
+      t.addEventListener('scroll', upd, { passive: true });
+      addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') go(1);
+        if (e.key === 'ArrowLeft') go(-1);
+      });
+      upd();
+    </script>
+  </body>
+</html>
