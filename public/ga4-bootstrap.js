@@ -105,5 +105,11 @@ const gaConfig = {};
 if (window.localStorage.getItem(internalTrafficKey) === '1') gaConfig.traffic_type = 'internal';
 if (gaParams.get('ga_debug') === '1') gaConfig.debug_mode = true;
 
-window.gtag('js', new Date());
-window.gtag('config', gaMeasurementId, gaConfig);
+const isAutomatedBrowser =
+	navigator.webdriver === true ||
+	/HeadlessChrome|PhantomJS/i.test(navigator.userAgent || '');
+
+if (!isAutomatedBrowser) {
+	window.gtag('js', new Date());
+	window.gtag('config', gaMeasurementId, gaConfig);
+}
