@@ -1,0 +1,149 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import data from '../../data/nyc-restaurants-jan-2027.json';
+
+const title = "January 2027: Best Restaurants to Try in the New York City Metropolitan Area";
+const description = "62 NYC-area restaurants, trucks and carts rated 4.8 or higher on Google, with review counts, what to order and a map link for each. Checked December 2026.";
+const pubDate = "Dec 15, 2026";
+const category = "NYC Food";
+
+const seoTitle = "Under the Radar NYC Restaurants: January 2027";
+const publishedIso = "2026-12-15T12:00:00-05:00";
+const modifiedIso = "2026-12-15T12:00:00-05:00";
+const slug = "best-restaurants-nyc-january-2027";
+const pageUrl = `https://jackmaguire.org/blog/${slug}/`;
+
+// Wording approved by Jack in chat on Dec 15, 2026 (see .goal/work/voice-signoff.md).
+const hook = "You're going to all the wrong restaurants by searching for New York City restaurants in the wrong way.";
+const why = "I make this list every month because I think the only real way to determine where to eat is based on rising entries on Google Maps.";
+const howItWorks = "Ratings and review counts were checked on December 15, 2026. Anything under 4.8 was left out, and so were halal carts, platter trucks and caterers you can't walk up to. The sweet spot is 35 to 200 reviews at 4.8 or higher. The dish is one that Google reviewers seem to like, most of them from the last 18 months.";
+const faqNotTouristy = "A lot of the best new restaurants are just simply not in Manhattan, which is now overrun by viral places and lines. If you really want the new best places, you're going to have to go outside of Manhattan in a lot of cases. Only 9 of the 62 places here are in Manhattan.";
+const faqNewJersey = "22 of the 62 places are in New Jersey, 12 of them in Hudson County. The two with the most reviews at a 5.0 rating are Erotori in Hoboken, for chicken oyster and pork belly skewers, and Samuel Little Cafe Restaurant in Union City, for bread pudding.";
+
+type Place = (typeof data.places)[number];
+const sections = data.sections
+	.map((name) => ({ name, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), places: data.places.filter((p: Place) => p.section === name) }))
+	.filter((s) => s.places.length > 0);
+
+const ld = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://jackmaguire.org/' },
+			{ '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://jackmaguire.org/blog/' },
+			{ '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+		],
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'ItemList',
+		name: title,
+		url: pageUrl,
+		numberOfItems: data.places.length,
+		itemListOrder: 'https://schema.org/ItemListUnordered',
+		itemListElement: data.places.map((p: Place, i: number) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			item: {
+				'@type': 'Restaurant',
+				'@id': `${pageUrl}#${p.id}`,
+				url: `${pageUrl}#${p.id}`,
+				name: p.name,
+				...(p.cuisine ? { servesCuisine: p.cuisine } : {}),
+				address: {
+					'@type': 'PostalAddress',
+					streetAddress: p.street,
+					addressLocality: p.city,
+					addressRegion: p.state,
+					...(p.postal ? { postalCode: p.postal } : {}),
+					addressCountry: 'US',
+				},
+				geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
+				hasMap: p.mapsUrl,
+				...(p.website ? { sameAs: p.website } : {}),
+			},
+		})),
+	},
+];
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={seoTitle} description={description} articlePublished={publishedIso} articleModified={modifiedIso} />
+		<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+		<style>
+			body {
+				background: #fff;
+				color: #000;
+				font-family: "Times New Roman", Times, serif;
+				font-size: 16px;
+				line-height: 1.35;
+				margin: 0;
+				padding: 0;
+			}
+			main {
+				width: 80vw;
+				margin: 0 auto;
+				padding: 2rem 0 4rem;
+				box-sizing: border-box;
+			}
+			h1, h2, h3 {
+				font-family: "Times New Roman", Times, serif;
+				font-weight: 400;
+				color: #000;
+			}
+			h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1.5rem; }
+			h2 { font-size: 1.5rem; line-height: 1.3; margin: 2.5rem 0 1rem; }
+			h3 { font-size: 1.2rem; line-height: 1.3; margin: 1.75rem 0 0.5rem; }
+			p { margin: 0 0 0.75rem; }
+			.date, .byline { margin: 0 0 0.75rem; }
+			.place p { margin: 0 0 0.35rem; }
+			a { color: revert; text-decoration: revert; }
+			@media (max-width: 600px) {
+				main { width: 100%; padding-left: 16px; padding-right: 16px; }
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article>
+				<p class="date"><time datetime={publishedIso}>{pubDate}</time></p>
+				<p class="byline">By <a href="/about/">Jack Maguire</a></p>
+				<h1>{title}</h1>
+
+				<p>{hook}</p>
+				<p>{why}</p>
+				<p>{howItWorks}</p>
+				<p>The full list is on <a href={data.listUrl}>Google Maps</a>.</p>
+				<p>Jump to: {sections.map((s, i) => (<>{i > 0 && ', '}<a href={`#${s.id}`}>{s.name}</a></>))}, <a href="#questions">Questions</a></p>
+
+				{sections.map((s) => (
+					<section>
+						<h2 id={s.id}>{s.name}</h2>
+						{s.places.map((p: Place) => (
+							<div class="place">
+								<h3 class="place-name" id={p.id}>{p.name}</h3>
+								<p>{p.area}{p.cuisine ? `. ${p.cuisine}` : ''}. <a href={p.mapsUrl}>{p.address}</a></p>
+								<p>Google rating {p.rating.toFixed(1)} from {p.reviewCount} reviews, as of {p.asOf}.</p>
+								<p>What to order: {p.dish}.</p>
+							</div>
+						))}
+					</section>
+				))}
+
+				<h2 id="questions">Questions</h2>
+				<h3>Where to eat in NYC that is not touristy?</h3>
+				<p>{faqNotTouristy}</p>
+				<h3>What is a must eat in New Jersey?</h3>
+				<p>{faqNewJersey}</p>
+
+				<p><a href="/blog/">More writing</a></p>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>

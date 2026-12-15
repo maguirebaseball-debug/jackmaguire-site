@@ -46,7 +46,6 @@ const modifiedIso = articleModified ? new Date(articleModified).toISOString() : 
 <meta name="generator" content={Astro.generator} />
 
 <ClientRouter />
-<Analytics />
 
 <Font cssVariable="--font-heading" preload />
 <Font cssVariable="--font-ui" preload />
@@ -76,7 +75,9 @@ const modifiedIso = articleModified ? new Date(articleModified).toISOString() : 
 )}
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={(article || publishedIso) ? "article" : "website"} />
+{publishedIso && <meta property="article:published_time" content={publishedIso} />}
+{modifiedIso && <meta property="article:modified_time" content={modifiedIso} />}
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
@@ -215,3 +216,6 @@ const modifiedIso = articleModified ? new Date(articleModified).toISOString() : 
 		window.setInterval(sendEngagementIfQualified, 10_000);
 	}
 </script>
+
+<!-- Vercel Analytics renders a custom element, which ends <head> for parsers. Keep it last so Google reads every tag above. -->
+<Analytics />
