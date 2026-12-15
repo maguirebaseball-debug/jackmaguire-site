@@ -212,7 +212,7 @@
    "county": "Manhattan",
    "cuisine": "Breakfast",
    "address": "E 83rd St &, 2nd Ave, New York, NY 10028",
-   "street": "E 83rd St &",
+   "street": "E 83rd St & 2nd Ave",
    "city": "New York",
    "state": "NY",
    "postal": "10028",
@@ -223,9 +223,9 @@
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=10788673567734326495",
    "website": null,
-   "dish": "Chorizo sandwich",
+   "dish": "Chorizo breakfast burrito",
    "dishStatus": "confirmed",
-   "dishSeed": "It is one of the topics Google pulls from the reviews, and recent reviews name it."
+   "dishSeed": "Recent Google reviews name it, and \"chorizo\" is one of the topics Google pulls from the reviews."
   },
   {
    "id": "pleasure-cafe-restaurant",
@@ -319,7 +319,7 @@
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=7859769115221830135",
    "website": null,
-   "dish": "Fish tacos and quesadillas",
+   "dish": "Fish tacos",
    "dishStatus": "confirmed",
    "dishSeed": "Recent Google reviews name it, and it is one of the topics Google pulls from the reviews."
   },
@@ -367,7 +367,7 @@
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=11107614927586099196",
    "website": null,
-   "dish": "Ceviche, cazuela and encocado mixto",
+   "dish": "Ceviche and cazuela",
    "dishStatus": "confirmed",
    "dishSeed": "Recent Google reviews name it, and it is one of the topics Google pulls from the reviews."
   },
@@ -644,7 +644,7 @@
    "county": "Queens",
    "cuisine": "Filipino",
    "address": "In between, 54 & 55 Avenue, Queens Blvd, Elmhurst, NY 11373",
-   "street": "In between",
+   "street": "In between, 54 & 55 Avenue, Queens Blvd",
    "city": "Elmhurst",
    "state": "NY",
    "postal": "11373",
@@ -727,7 +727,7 @@
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=6408320026006853164",
    "website": null,
-   "dish": "Churrasco and salmon",
+   "dish": "Churrasco",
    "dishStatus": "confirmed",
    "dishSeed": "Recent Google reviews name it, and it is one of the topics Google pulls from the reviews."
   },
@@ -771,7 +771,7 @@
    "lat": 40.771674399999995,
    "lng": -73.9266274,
    "rating": 4.8,
-   "reviewCount": 80,
+   "reviewCount": 81,
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=17902530228369339149",
    "website": "https://www.samarakitchen.com/",
@@ -823,7 +823,7 @@
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=418032873470556759",
    "website": "https://www.lechonerianewyorkny.com/",
-   "dish": "Lechona, sancocho and birria tacos",
+   "dish": "Lechona and sancocho",
    "dishStatus": "confirmed",
    "dishSeed": "Recent Google reviews name it, and it is one of the topics Google pulls from the reviews."
   },
@@ -847,9 +847,9 @@
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=14592524317834902161",
    "website": "http://takeria718tacotruckny.com/",
-   "dish": "Quesadillas",
+   "dish": "Tacos",
    "dishStatus": "confirmed",
-   "dishSeed": "It is one of the topics Google pulls from the reviews, and recent reviews name it."
+   "dishSeed": "The truck's own menu lists tacos first among its popular items, and Google reviews keep naming its tacos."
   },
   {
    "id": "d-angelo-s-italian-sausage-cart",
@@ -860,7 +860,7 @@
    "county": "Queens",
    "cuisine": "Italian",
    "address": "66th Rd &, Woodhaven Blvd, Rego Park, NY 11374",
-   "street": "66th Rd &",
+   "street": "66th Rd & Woodhaven Blvd",
    "city": "Rego Park",
    "state": "NY",
    "postal": "11374",
@@ -980,7 +980,7 @@
    "county": "Hudson County, NJ",
    "cuisine": "Japanese",
    "address": "Corner of Harrison St. and, Observer Hwy, Hoboken, NJ 07030",
-   "street": "Corner of Harrison St. and",
+   "street": "Corner of Harrison St. and Observer Hwy",
    "city": "Hoboken",
    "state": "NJ",
    "postal": "07030",
@@ -1148,7 +1148,7 @@
    "county": "Bergen County, NJ",
    "cuisine": "Jamaican",
    "address": "Herbert Avenue &, Primrose Ln, Closter, NJ 07624",
-   "street": "Herbert Avenue &",
+   "street": "Herbert Avenue & Primrose Ln",
    "city": "Closter",
    "state": "NJ",
    "postal": "07624",
@@ -1279,9 +1279,9 @@
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=6597381669335111016",
    "website": "http://www.casamateobistro.com/",
-   "dish": "Bolognese",
+   "dish": "Tiramisu",
    "dishStatus": "confirmed",
-   "dishSeed": "It is one of the topics Google pulls from the reviews, and recent reviews name it."
+   "dishSeed": "It is one of the topics Google pulls from the reviews, and a recent review names it."
   },
   {
    "id": "dee-s-hut",
@@ -1436,7 +1436,7 @@
    "county": "Hudson County, NJ",
    "cuisine": "Hot dogs",
    "address": "Central Ave at, Bowers St, Jersey City, NJ 07307",
-   "street": "Central Ave at",
+   "street": "Central Ave at Bowers St",
    "city": "Jersey City",
    "state": "NJ",
    "postal": "07307",
@@ -1495,7 +1495,7 @@
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=2625100967351453052",
    "website": null,
-   "dish": "Salmon with maduros, and habichuelas con dulce for dessert",
+   "dish": "Salmon with maduros",
    "dishStatus": "likely",
    "dishSeed": "One recent Google review names it."
   },
@@ -1519,9 +1519,9 @@
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=639365835274166170",
    "website": "https://crispanchosbakeryrestaurantnj.com/",
-   "dish": "Salchipapas",
+   "dish": "Empanadas",
    "dishStatus": "confirmed",
-   "dishSeed": "It is one of the topics Google pulls from the reviews, and recent reviews name it."
+   "dishSeed": "It is one of the topics Google pulls from the reviews, and reviews name it."
   },
   {
    "id": "pita-bhai",

@@ -75,7 +75,9 @@ const modifiedIso = articleModified ? new Date(articleModified).toISOString() : 
 )}
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={(article || publishedIso) ? "article" : "website"} />
+{publishedIso && <meta property="article:published_time" content={publishedIso} />}
+{modifiedIso && <meta property="article:modified_time" content={modifiedIso} />}
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
