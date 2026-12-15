@@ -27,6 +27,28 @@ const sections = data.sections
 	.map((name) => ({ name, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), places: data.places.filter((p: Place) => p.section === name) }))
 	.filter((s) => s.places.length > 0);
 
+// Map pins: one color per section (Okabe and Ito palette, readable with common color blindness).
+const sectionColors: Record<string, string> = {
+	Manhattan: '#D55E00',
+	Brooklyn: '#0072B2',
+	Queens: '#009E73',
+	'The Bronx': '#CC79A7',
+	'Staten Island': '#E69F00',
+	'New Jersey': '#56B4E9',
+};
+const mapPins = data.places.map((p: Place) => ({
+	id: p.id,
+	name: p.name,
+	area: p.area,
+	lat: p.lat,
+	lng: p.lng,
+	rating: p.rating.toFixed(1),
+	reviews: p.reviewCount,
+	dish: p.dish,
+	maps: p.mapsUrl,
+	color: sectionColors[p.section] ?? '#000000',
+}));
+
 const ld = [
 	{
 		'@context': 'https://schema.org',
@@ -102,8 +124,27 @@ const ld = [
 			.date, .byline { margin: 0 0 0.75rem; }
 			.place p { margin: 0 0 0.35rem; }
 			a { color: revert; text-decoration: revert; }
+			.map-wrap { margin: 1.25rem 0 1rem; }
+			#restaurant-map {
+				height: 460px;
+				border: 1px solid #000;
+				background: #f2f2f2;
+			}
+			#restaurant-map .map-fallback { padding: 1rem; margin: 0; }
+			.map-legend { margin: 0.5rem 0 0; }
+			.map-legend span { white-space: nowrap; margin-right: 0.9rem; }
+			.map-legend i {
+				display: inline-block;
+				width: 0.7rem;
+				height: 0.7rem;
+				border-radius: 50%;
+				border: 1px solid #000;
+				margin-right: 0.3rem;
+				vertical-align: -0.05rem;
+			}
 			@media (max-width: 600px) {
 				main { width: 100%; padding-left: 16px; padding-right: 16px; }
+				#restaurant-map { height: 380px; }
 			}
 		</style>
 	</head>
@@ -119,6 +160,12 @@ const ld = [
 				<p>{why}</p>
 				<p>{howItWorks}</p>
 				<p>The full list is on <a href={data.listUrl}>Google Maps</a>.</p>
+				<div class="map-wrap">
+					<div id="restaurant-map" role="region" aria-label={`Map of all ${data.places.length} places`} data-pins={JSON.stringify(mapPins)}>
+						<p class="map-fallback">Map of all {data.places.length} places. If it doesn't load, use the <a href={data.listUrl}>Google Maps list</a>.</p>
+					</div>
+					<p class="map-legend">{sections.map((s) => (<span><i style={`background:${sectionColors[s.name]}`}></i>{s.name} ({s.places.length})</span>))}</p>
+				</div>
 				<p>Jump to: {sections.map((s, i) => (<>{i > 0 && ', '}<a href={`#${s.id}`}>{s.name}</a></>))}, <a href="#questions">Questions</a></p>
 
 				{sections.map((s) => (
@@ -145,5 +192,63 @@ const ld = [
 			</article>
 		</main>
 		<Footer />
+		<script>
+			// Load Leaflet only when the map is about to scroll into view, so it costs nothing on first paint.
+			const el = document.getElementById('restaurant-map');
+			type Pin = { id: string; name: string; area: string; lat: number; lng: number; rating: string; reviews: number; dish: string; maps: string; color: string };
+
+			async function drawMap(box: HTMLElement) {
+				const [{ default: L }] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
+				const pins: Pin[] = JSON.parse(box.dataset.pins || '[]');
+				box.textContent = '';
+				const map = L.map(box, { scrollWheelZoom: false });
+				L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+					maxZoom: 19,
+					attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+				}).addTo(map);
+				const bounds = L.latLngBounds([]);
+				for (const p of pins) {
+					const pop = document.createElement('div');
+					const name = document.createElement('a');
+					name.href = `#${p.id}`;
+					name.textContent = p.name;
+					const strong = document.createElement('strong');
+					strong.append(name);
+					const meta = document.createElement('div');
+					meta.textContent = `${p.area}. ${p.rating} from ${p.reviews} reviews.`;
+					const dish = document.createElement('div');
+					dish.textContent = `What to order: ${p.dish}.`;
+					const gm = document.createElement('a');
+					gm.href = p.maps;
+					gm.textContent = 'Open in Google Maps';
+					pop.append(strong, meta, dish, gm);
+					L.circleMarker([p.lat, p.lng], { radius: 7, color: '#000', weight: 1, fillColor: p.color, fillOpacity: 0.9 })
+						.bindPopup(pop)
+						.bindTooltip(p.name)
+						.addTo(map);
+					bounds.extend([p.lat, p.lng]);
+				}
+				map.fitBounds(bounds, { padding: [20, 20] });
+				// Clicking a map entry name scrolls to that place; close the popup so it doesn't linger.
+				box.addEventListener('click', (e) => {
+					const a = (e.target as HTMLElement).closest('a');
+					if (a && a.getAttribute('href')?.startsWith('#')) map.closePopup();
+				});
+			}
+
+			if (el) {
+				if ('IntersectionObserver' in window) {
+					const io = new IntersectionObserver((entries) => {
+						if (entries.some((e) => e.isIntersecting)) {
+							io.disconnect();
+							drawMap(el);
+						}
+					}, { rootMargin: '300px' });
+					io.observe(el);
+				} else {
+					drawMap(el);
+				}
+			}
+		</script>
 	</body>
 </html>
