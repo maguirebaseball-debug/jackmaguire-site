@@ -1,0 +1,153 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import data from '../../data/nyc-restaurants-jan-2027.json';
+
+const title = "January 2027: Best Restaurants to Try in the New York City Metropolitan Area";
+const description = "64 NYC-area restaurants, trucks and carts rated 4.8 or higher on Google, with review counts, what to order and a map link for each. Checked December 2026.";
+const pubDate = "Dec 15, 2026";
+const category = "NYC Food";
+
+const seoTitle = "Best NYC Restaurants to Try in January 2027";
+const publishedIso = "2026-12-15T12:00:00-05:00";
+const modifiedIso = "2026-12-15T12:00:00-05:00";
+const slug = "best-restaurants-nyc-january-2027";
+const pageUrl = `https://jackmaguire.org/blog/${slug}/`;
+
+// Voice slots: opinion and framing text. Each stays marked pending until Jack approves or rewrites it.
+const voice = {
+	intro: { approved: false, text: "These are 64 places in and around New York City with a Google rating of 4.8 or higher. Most are food trucks, carts and small counters with fewer than 100 reviews. For each one there is a dish that recent reviews back up." },
+	howItWorks: { approved: false, text: "Ratings and review counts were checked on December 15, 2026. Anything under 4.8 was left out, and so were halal carts, platter trucks and caterers you cannot walk up to. The dish for each place is one that Google reviews from the last 18 months keep naming." },
+	dishSeeds: { approved: false },
+	faqNotTouristy: { approved: false, text: "Most places here are outside Manhattan's main tourist areas. 17 are in Queens, 10 in Brooklyn and 23 in New Jersey, and almost all have fewer than 100 Google reviews." },
+	faqNewJersey: { approved: false, text: "23 of the 64 places are in New Jersey, 12 of them in Hudson County. The two with the most reviews at a 5.0 rating are Erotori in Hoboken, for chicken oyster and pork belly skewers, and Samuel Little Cafe Restaurant in Union City, for bread pudding." },
+	closing: { approved: false, text: "Ratings move. This list gets checked again at the start of each month." },
+};
+const pending = (key: keyof typeof voice) => (voice[key].approved ? undefined : 'pending');
+
+type Place = (typeof data.places)[number];
+const sections = data.sections
+	.map((name) => ({ name, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), places: data.places.filter((p: Place) => p.section === name) }))
+	.filter((s) => s.places.length > 0);
+
+const ld = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://jackmaguire.org/' },
+			{ '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://jackmaguire.org/blog/' },
+			{ '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+		],
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'ItemList',
+		name: title,
+		url: pageUrl,
+		numberOfItems: data.places.length,
+		itemListOrder: 'https://schema.org/ItemListUnordered',
+		itemListElement: data.places.map((p: Place, i: number) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			url: `${pageUrl}#${p.id}`,
+			item: {
+				'@type': 'Restaurant',
+				name: p.name,
+				...(p.cuisine ? { servesCuisine: p.cuisine } : {}),
+				address: {
+					'@type': 'PostalAddress',
+					streetAddress: p.street,
+					addressLocality: p.city,
+					addressRegion: p.state,
+					...(p.postal ? { postalCode: p.postal } : {}),
+					addressCountry: 'US',
+				},
+				geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
+				hasMap: p.mapsUrl,
+				...(p.website ? { url: p.website } : {}),
+			},
+		})),
+	},
+];
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={seoTitle} description={description} articlePublished={publishedIso} articleModified={modifiedIso} />
+		<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+		<style>
+			body {
+				background: #fff;
+				color: #000;
+				font-family: "Times New Roman", Times, serif;
+				font-size: 16px;
+				line-height: 1.35;
+				margin: 0;
+				padding: 0;
+			}
+			main {
+				width: 80vw;
+				margin: 0 auto;
+				padding: 2rem 0 4rem;
+				box-sizing: border-box;
+			}
+			h1, h2, h3 {
+				font-family: "Times New Roman", Times, serif;
+				font-weight: 400;
+				color: #000;
+			}
+			h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1.5rem; }
+			h2 { font-size: 1.5rem; line-height: 1.3; margin: 2.5rem 0 1rem; }
+			h3 { font-size: 1.2rem; line-height: 1.3; margin: 1.75rem 0 0.5rem; }
+			p { margin: 0 0 0.75rem; }
+			.date, .byline { margin: 0 0 0.75rem; }
+			.place p { margin: 0 0 0.35rem; }
+			a { color: revert; text-decoration: revert; }
+			[data-voice="pending"] { background: #fff3b0; }
+			[data-voice="pending"]::before { content: "[pending Jack's wording] "; font-style: italic; }
+			@media (max-width: 600px) {
+				main { width: 100%; padding-left: 16px; padding-right: 16px; }
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article>
+				<p class="date"><time datetime={publishedIso}>{pubDate}</time></p>
+				<p class="byline">By <a href="/about/">Jack Maguire</a></p>
+				<h1>{title}</h1>
+
+				<p data-voice={pending('intro')}>{voice.intro.text}</p>
+				<p data-voice={pending('howItWorks')}>{voice.howItWorks.text}</p>
+				<p>All 64 are saved on <a href={data.listUrl}>this Google Maps list</a>.</p>
+
+				{sections.map((s) => (
+					<section>
+						<h2 id={s.id}>{s.name}</h2>
+						{s.places.map((p: Place) => (
+							<div class="place">
+								<h3 class="place-name" id={p.id}>{p.name}</h3>
+								<p>{p.area}{p.cuisine ? `. ${p.cuisine}` : ''}. <a href={p.mapsUrl}>{p.address}</a></p>
+								<p>Google rating {p.rating.toFixed(1)} from {p.reviewCount} reviews, as of {p.asOf}.</p>
+								<p>What to order: {p.dish}. <span data-voice={pending('dishSeeds')}>{p.dishSeed}</span></p>
+							</div>
+						))}
+					</section>
+				))}
+
+				<h2 id="questions">Questions</h2>
+				<h3>Where to eat in NYC that is not touristy?</h3>
+				<p data-voice={pending('faqNotTouristy')}>{voice.faqNotTouristy.text}</p>
+				<h3>What is a must eat in New Jersey?</h3>
+				<p data-voice={pending('faqNewJersey')}>{voice.faqNewJersey.text}</p>
+
+				<p data-voice={pending('closing')}>{voice.closing.text}</p>
+				<p><a href="/blog/">More writing</a></p>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
