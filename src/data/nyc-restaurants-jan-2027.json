@@ -7,8 +7,7 @@
   "Queens",
   "The Bronx",
   "Staten Island",
-  "New Jersey",
-  "Long Island"
+  "New Jersey"
  ],
  "places": [
   {
@@ -1356,30 +1355,6 @@
    "dishSeed": "Recent Google reviews name it."
   },
   {
-   "id": "habibi-shawarma",
-   "section": "New Jersey",
-   "name": "Habibi shawarma",
-   "googleName": "Habibi shawarma",
-   "area": "Paterson, NJ",
-   "county": "Passaic County, NJ",
-   "cuisine": "Middle Eastern",
-   "address": "273 Crooks Ave, Paterson, NJ 07503",
-   "street": "273 Crooks Ave",
-   "city": "Paterson",
-   "state": "NJ",
-   "postal": "07503",
-   "lat": 40.8910592,
-   "lng": -74.1476557,
-   "rating": 4.8,
-   "reviewCount": 69,
-   "asOf": "Dec 15, 2026",
-   "mapsUrl": "https://maps.google.com/?cid=11824297978721960300",
-   "website": "http://habibishawarma.square.site/#nd4dg7gt44rffekduyii5njs",
-   "dish": "Shawarma",
-   "dishStatus": "confirmed",
-   "dishSeed": "Recent Google reviews name it, and it is one of the topics Google pulls from the reviews."
-  },
-  {
    "id": "exit-12-burgers",
    "section": "New Jersey",
    "name": "Exit 12 Burgers",
@@ -1522,30 +1497,6 @@
    "dish": "Empanadas",
    "dishStatus": "confirmed",
    "dishSeed": "It is one of the topics Google pulls from the reviews, and reviews name it."
-  },
-  {
-   "id": "pita-bhai",
-   "section": "Long Island",
-   "name": "Pita Bhai",
-   "googleName": "Pita Bhai",
-   "area": "New Hyde Park, Nassau County",
-   "county": "Nassau County, NY",
-   "cuisine": "Shawarma",
-   "address": "1990 Jericho Tpke, New Hyde Park, NY 11040",
-   "street": "1990 Jericho Tpke",
-   "city": "New Hyde Park",
-   "state": "NY",
-   "postal": "11040",
-   "lat": 40.7345487,
-   "lng": -73.6758327,
-   "rating": 4.9,
-   "reviewCount": 95,
-   "asOf": "Dec 15, 2026",
-   "mapsUrl": "https://maps.google.com/?cid=3318921515099686123",
-   "website": null,
-   "dish": "Chicken shawarma",
-   "dishStatus": "confirmed",
-   "dishSeed": "Recent Google reviews name it."
   }
  ]
 }

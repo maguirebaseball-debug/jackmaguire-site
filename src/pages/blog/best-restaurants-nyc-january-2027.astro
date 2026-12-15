@@ -5,26 +5,22 @@ import Header from '../../components/Header.astro';
 import data from '../../data/nyc-restaurants-jan-2027.json';
 
 const title = "January 2027: Best Restaurants to Try in the New York City Metropolitan Area";
-const description = "64 NYC-area restaurants, trucks and carts rated 4.8 or higher on Google, with review counts, what to order and a map link for each. Checked December 2026.";
+const description = "62 NYC-area restaurants, trucks and carts rated 4.8 or higher on Google, with review counts, what to order and a map link for each. Checked December 2026.";
 const pubDate = "Dec 15, 2026";
 const category = "NYC Food";
 
-const seoTitle = "Best NYC Restaurants to Try in January 2027";
+const seoTitle = "Under the Radar NYC Restaurants: January 2027";
 const publishedIso = "2026-12-15T12:00:00-05:00";
 const modifiedIso = "2026-12-15T12:00:00-05:00";
 const slug = "best-restaurants-nyc-january-2027";
 const pageUrl = `https://jackmaguire.org/blog/${slug}/`;
 
-// Voice slots: opinion and framing text. Each stays marked pending until Jack approves or rewrites it.
-const voice = {
-	intro: { approved: false, text: "These are 64 places in and around New York City with a Google rating of 4.8 or higher. Most are food trucks, carts and small counters, and none has more than 100 reviews. For each one there is a dish that recent reviews back up." },
-	howItWorks: { approved: false, text: "Ratings and review counts were checked on December 15, 2026. Anything under 4.8 was left out, and so were halal carts, platter trucks and caterers you cannot walk up to. The dish for each place is one that Google reviews keep naming, most of them from the last 18 months." },
-	dishSeeds: { approved: false },
-	faqNotTouristy: { approved: false, text: "Most places here are outside Manhattan's main tourist areas. 17 are in Queens, 10 in Brooklyn and 23 in New Jersey, and every one has fewer than 100 Google reviews." },
-	faqNewJersey: { approved: false, text: "23 of the 64 places are in New Jersey, 12 of them in Hudson County. The two with the most reviews at a 5.0 rating are Erotori in Hoboken, for chicken oyster and pork belly skewers, and Samuel Little Cafe Restaurant in Union City, for bread pudding." },
-	closing: { approved: false, text: "Ratings move. This list gets checked again at the start of each month." },
-};
-const pending = (key: keyof typeof voice) => (voice[key].approved ? undefined : 'pending');
+// Wording approved by Jack in chat on Dec 15, 2026 (see .goal/work/voice-signoff.md).
+const hook = "You're going to all the wrong restaurants by searching for New York City restaurants in the wrong way.";
+const why = "I make this list every month because I think the only real way to determine where to eat is based on rising entries on Google Maps.";
+const howItWorks = "Ratings and review counts were checked on December 15, 2026. Anything under 4.8 was left out, and so were halal carts, platter trucks and caterers you can't walk up to. The sweet spot is 35 to 200 reviews at 4.8 or higher. The dish is one that Google reviewers seem to like, most of them from the last 18 months.";
+const faqNotTouristy = "A lot of the best new restaurants are just simply not in Manhattan, which is now overrun by viral places and lines. If you really want the new best places, you're going to have to go outside of Manhattan in a lot of cases. Only 9 of the 62 places here are in Manhattan.";
+const faqNewJersey = "22 of the 62 places are in New Jersey, 12 of them in Hudson County. The two with the most reviews at a 5.0 rating are Erotori in Hoboken, for chicken oyster and pork belly skewers, and Samuel Little Cafe Restaurant in Union City, for bread pudding.";
 
 type Place = (typeof data.places)[number];
 const sections = data.sections
@@ -106,8 +102,6 @@ const ld = [
 			.date, .byline { margin: 0 0 0.75rem; }
 			.place p { margin: 0 0 0.35rem; }
 			a { color: revert; text-decoration: revert; }
-			[data-voice="pending"] { background: #fff3b0; }
-			[data-voice="pending"]::before { content: "[pending Jack's wording] "; font-style: italic; }
 			@media (max-width: 600px) {
 				main { width: 100%; padding-left: 16px; padding-right: 16px; }
 			}
@@ -121,9 +115,11 @@ const ld = [
 				<p class="byline">By <a href="/about/">Jack Maguire</a></p>
 				<h1>{title}</h1>
 
-				<p data-voice={pending('intro')}>{voice.intro.text}</p>
-				<p data-voice={pending('howItWorks')}>{voice.howItWorks.text}</p>
-				<p>All 64 are saved on <a href={data.listUrl}>this Google Maps list</a>.</p>
+				<p>{hook}</p>
+				<p>{why}</p>
+				<p>{howItWorks}</p>
+				<p>The full list is on <a href={data.listUrl}>Google Maps</a>.</p>
+				<p>Jump to: {sections.map((s, i) => (<>{i > 0 && ', '}<a href={`#${s.id}`}>{s.name}</a></>))}, <a href="#questions">Questions</a></p>
 
 				{sections.map((s) => (
 					<section>
@@ -133,7 +129,7 @@ const ld = [
 								<h3 class="place-name" id={p.id}>{p.name}</h3>
 								<p>{p.area}{p.cuisine ? `. ${p.cuisine}` : ''}. <a href={p.mapsUrl}>{p.address}</a></p>
 								<p>Google rating {p.rating.toFixed(1)} from {p.reviewCount} reviews, as of {p.asOf}.</p>
-								<p>What to order: {p.dish}. <span data-voice={pending('dishSeeds')}>{p.dishSeed}</span></p>
+								<p>What to order: {p.dish}.</p>
 							</div>
 						))}
 					</section>
@@ -141,11 +137,10 @@ const ld = [
 
 				<h2 id="questions">Questions</h2>
 				<h3>Where to eat in NYC that is not touristy?</h3>
-				<p data-voice={pending('faqNotTouristy')}>{voice.faqNotTouristy.text}</p>
+				<p>{faqNotTouristy}</p>
 				<h3>What is a must eat in New Jersey?</h3>
-				<p data-voice={pending('faqNewJersey')}>{voice.faqNewJersey.text}</p>
+				<p>{faqNewJersey}</p>
 
-				<p data-voice={pending('closing')}>{voice.closing.text}</p>
 				<p><a href="/blog/">More writing</a></p>
 			</article>
 		</main>
