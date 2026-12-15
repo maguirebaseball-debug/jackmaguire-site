@@ -46,7 +46,6 @@ const modifiedIso = articleModified ? new Date(articleModified).toISOString() : 
 <meta name="generator" content={Astro.generator} />
 
 <ClientRouter />
-<Analytics />
 
 <Font cssVariable="--font-heading" preload />
 <Font cssVariable="--font-ui" preload />
@@ -215,3 +214,6 @@ const modifiedIso = articleModified ? new Date(articleModified).toISOString() : 
 		window.setInterval(sendEngagementIfQualified, 10_000);
 	}
 </script>
+
+<!-- Vercel Analytics renders a custom element, which ends <head> for parsers. Keep it last so Google reads every tag above. -->
+<Analytics />

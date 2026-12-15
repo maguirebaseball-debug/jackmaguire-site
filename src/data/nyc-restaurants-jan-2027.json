@@ -558,7 +558,7 @@
    "reviewCount": 83,
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=12374838263458787495",
-   "website": "https://bangkokgrillin.com/",
+   "website": null,
    "dish": "Bangkok Bowl and Thai tea",
    "dishStatus": "confirmed",
    "dishSeed": "It is one of the topics Google pulls from the reviews, and recent reviews name it."
@@ -726,7 +726,7 @@
    "reviewCount": 80,
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=6408320026006853164",
-   "website": "https://www.laventananyc.com/",
+   "website": null,
    "dish": "Churrasco and salmon",
    "dishStatus": "confirmed",
    "dishSeed": "Recent Google reviews name it, and it is one of the topics Google pulls from the reviews."
@@ -1014,7 +1014,7 @@
    "reviewCount": 82,
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=668534501880843648",
-   "website": "https://toast.app/r/samuel-little-401-30th-street/order?utm_medium=redirect",
+   "website": null,
    "dish": "Bread pudding",
    "dishStatus": "confirmed",
    "dishSeed": "It is one of the topics Google pulls from the reviews, and recent reviews name it."
@@ -1062,7 +1062,7 @@
    "reviewCount": 54,
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=6690599766599720782",
-   "website": "https://fabaflavor.com/",
+   "website": null,
    "dish": "Lentil and herb saj flatbread",
    "dishStatus": "confirmed",
    "dishSeed": "It is one of the topics Google pulls from the reviews."
@@ -1158,7 +1158,7 @@
    "reviewCount": 75,
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=15598589400503383835",
-   "website": "http://www.jamakingmecome.com/",
+   "website": null,
    "dish": "Jerk chicken, wings and brisket",
    "dishStatus": "confirmed",
    "dishSeed": "Recent Google reviews name it, and it is one of the topics Google pulls from the reviews."
@@ -1326,7 +1326,7 @@
    "reviewCount": 35,
    "asOf": "Dec 15, 2026",
    "mapsUrl": "https://maps.google.com/?cid=7770135570403802705",
-   "website": "https://losdoshermanostacotruck.com/",
+   "website": null,
    "dish": "Burritos",
    "dishStatus": "confirmed",
    "dishSeed": "It is one of the topics Google pulls from the reviews, and recent reviews name it."
