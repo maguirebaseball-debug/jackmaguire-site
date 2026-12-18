@@ -1,0 +1,210 @@
+---
+import PlainStandaloneBlog from '../../layouts/PlainStandaloneBlog.astro';
+
+const title = "36 Best NYC Restaurant Deals by Day, Ranked by Value";
+const description = "36 NYC restaurant deals ranked by value, Monday to Sunday: $6 burgers, BOGO pizza, AYCE steak and ribs, half-price wine. Prices, days, addresses, checked Dec 2026.";
+const pubDate = "December 17, 2026";
+const category = "NYC Food";
+
+type Deal = {
+	rank: number;
+	name: string;
+	hood: string;
+	address: string;
+	deal: string;
+	price: string;
+	day: string;
+	group: string;
+	normal: string;
+	score: number;
+	note: string;
+	url?: string;
+};
+
+const deals: Deal[] = [
+	{ rank: 1, name: "Jake's Steakhouse", hood: "Riverdale, Bronx", address: "6031 Broadway", deal: "Half-pound prime burger", price: "$6", day: "Monday", group: "Monday", normal: "low $20s", score: 9.1, note: "Char-broiled half-pound prime beef blend on an English muffin. OpenTable 4.6 to 4.8 across about 1,730 reviews, generous portions, and a value subscore of only 4.3 at normal prices, which is why the $6 night matters. Whether fries are included on burger night is unconfirmed, so ask when you order." },
+	{ rank: 2, name: "Mile End Delicatessen", hood: "Boerum Hill, Brooklyn", address: "97A Hoyt St", deal: "Schnitzel tenders, fries and draft beer", price: "$10", day: "Thursday", group: "Thursday", normal: "$14 tenders plus $10 fries, before beer", score: 8.5, note: "The Thursday deal is the standout. Tenders and fries alone list at $24 before the beer. The Infatuation rates Mile End 8.0 and reviews praise the crispy schnitzel, fries, smoked meat and poutine. Monday burger, fries or poutine and a Labatt for $25 is good, but Thursday is the one to plan around.", url: "https://www.mileenddeli.com/events/tendy-thursdays" },
+	{ rank: 3, name: "Lupo Rosso", hood: "Long Island City, Queens", address: "43-69 11th St", deal: "Buy one pizza, get one free on select pies", price: "$12 to $14 a pie", day: "Monday to Thursday", group: "Monday", normal: "two Margheritas $24 total on deal", score: 8.4, note: "Two Neapolitan pies for the price of one, most pies qualify. Google 4.5 from about 250 reviews, DoorDash 4.7. Reviewers praise the clam and vodka pesto pies and the crust. Complaints are dry or rushed pies when busy. Takeout and delivery only, minimal seating." },
+	{ rank: 4, name: "Fumo", hood: "Upper West Side, Manhattan", address: "2791 Broadway", deal: "Pasta special, full-size portion", price: "$14", day: "Sunday and Monday", group: "Weekend", normal: "$22 to $28", score: 8.3, note: "Portion size is the signal. Reviewers praise generous, hearty pasta with leftovers, and the $14 pasta is a full-size portion, roughly 36% to 50% off. Google 4.4 from 887 reviews, OpenTable value 4.7. Complaints are inconsistency and pasta short of al dente. Older listings say $12, a December 2026 chalkboard says $14." },
+	{ rank: 5, name: "Leuca", hood: "Williamsburg, Brooklyn", address: "111 N 12th St", deal: "Buy one wood-fired pizza, get one free", price: "$24 to $28 for two pies", day: "Tuesday", group: "Tuesday", normal: "$24 to $28 a pie", score: 8.0, note: "Two pies for the price of one at Andrew Carmellini's William Vale restaurant. Google 4.4 from about 1,100 reviews. The Infatuation calls the Classic pizza chewy, crispy, and one of the better things there. Complaints skew to service timing and hotel pricing, not the pizza. Sunday three-course supper is $45.", url: "https://www.leuca.com/happenings/" },
+	{ rank: 6, name: "Republica", hood: "Inwood, Manhattan", address: "160 Dyckman St", deal: "All-you-can-eat parrillada: ribeye, churrasco, chicken, chorizo, ribs, corn, two sides", price: "$49", day: "Wednesday and Thursday", group: "Wednesday", normal: "ribeye alone $42", score: 8.0, note: "One round clears the price before refills. The Infatuation rates it 7.4 and calls the food decent sustenance for drinking, with party energy. Yelp is about 2.9 with slow service and bill dispute complaints, and refill speed on the deal is unverified. Biggest ceiling on this list, weakest service evidence. Confirm the offer is running before you trek uptown." },
+	{ rank: 7, name: "Lindens", hood: "Hudson Square, Manhattan", address: "2 Renwick St", deal: "Double smash burger Sunday, margherita pizza Monday", price: "$12 burger, $14 pizza", day: "Sunday and Monday", group: "Weekend", normal: "burger $20 to $21, pizza $24", score: 8.0, note: "Best food quality in this tier. The double smash burger, two 3 oz patties, is repeatedly praised as juicy and flavorful, and pizza reviews are strong. Google 4.8 from about 1,030 reviews, Yelp 4.7. Fries are $6 extra on Sunday and hotel drink prices apply, so order the deal and stop there." },
+	{ rank: 8, name: "Eastpoint", hood: "East Village, Manhattan", address: "25 Avenue B", deal: "Tacos and Tecates", price: "$3 tacos, $3 Tecates", day: "Tuesday", group: "Tuesday", normal: "taco order $12", score: 7.8, note: "Three dollars is three dollars, and reviewers call the cauliflower taco portions generous and satisfying, with crispy tacos and flavorful sauce. Yelp 4.3 to 4.5. Food praise is bar-level and complaints are mostly about the scene, a young loud room. Go for the tacos, not the room.", url: "https://www.eastpointnyc.com/" },
+	{ rank: 9, name: "BigTiny", hood: "Carroll Gardens, Brooklyn", address: "244 Smith St", deal: "Two mussels and fries orders plus wine or beer", price: "$32", day: "Tuesday", group: "Tuesday", normal: "one mussels main $26", score: 7.8, note: "Two mussels mains list at $52 before fries and a drink, against $32 on Tuesday. Google 4.7 from 365 reviews, Yelp 4.4. Reviewers rave about the mussels, especially the curry, with extra bread for the sauce. Small room, reserve. The Monday burger deal is weaker, basically a free drink.", url: "https://bigtinybk.com/weekly-specials" },
+	{ rank: 10, name: "Bella Union", hood: "Murray Hill, Manhattan", address: "411 3rd Ave", deal: "$10 pizzas and $10 wings Sunday, $10 pizzas Monday", price: "$10", day: "Sunday and Monday", group: "Weekend", normal: "wings $17, Margherita $15", score: 7.8, note: "Sunday pizza plus 12 wings is $20 with no required purchase found. Monday adds half-price bottles after 8 PM, $48 to $52 list down to $24 to $26. Google about 4.4. Reviews praise crisp wings, quite good pizza and generous portions. Pizza size and any cap are unverified.", url: "https://www.bellaunionnyc.com/specials" },
+	{ rank: 11, name: "Grey Lady", hood: "Lower East Side, Manhattan", address: "77 Delancey St", deal: "Martini plus double cheeseburger, half-price bottles Wednesday", price: "$20 combo", day: "Monday and Tuesday, bottles Wednesday", group: "Monday", normal: "burger $17, cocktail $15 to $17", score: 7.8, note: "The combo is roughly 40% off, and Wednesday half-price bottles run $52 to $85 list with no house-wine restriction, Chablis $80 down to $40. Google about 4.2, a classic profile where complaints are service, noise and regular prices. The burger is solid and juicy rather than exceptional. Fries inclusion is unconfirmed." },
+	{ rank: 12, name: "Sac's Place", hood: "Astoria, Queens", address: "25-41 Broadway", deal: "Three-course prix fixe", price: "$35", day: "Monday and Wednesday, 4 to 11 PM", group: "Monday", normal: "about $65 a la carte", score: 7.7, note: "Chicken parm alone is $34.30, lobster and crab ravioli $36.40, burrata $17.95, tiramisu $14.50. The prix fixe is close to half the a la carte total. OpenTable 4.8 with food 4.8 and value 4.6. Huge pasta portions with leftovers, coal-oven pizza praised, some pasta called bland. Family-run since 1989." },
+	{ rank: 13, name: "Someday Bar", hood: "Boerum Hill, Brooklyn", address: "364 Atlantic Ave", deal: "Rotating tacos and margaritas", price: "$3 tacos, $9 margaritas", day: "Tuesday", group: "Tuesday", normal: "not posted", score: 7.7, note: "Recent rotations included steak, pulled chicken and shrimp tacos, better protein than the usual $3 ground beef. Google 4.7 from 487 reviews, Yelp 4.1. Food is surprisingly good for a bar, nachos and wings praised. A 30% auto gratuity for parties of six or more was flagged, not relevant solo or as a pair.", url: "https://www.somedaybarnyc.com/menu/food/" },
+	{ rank: 14, name: "Hutong", hood: "Midtown East, Manhattan", address: "731 Lexington Ave", deal: "Unlimited dim sum brunch, whole table", price: "$48", day: "Saturday and Sunday, 11:30 AM to 4 PM", group: "Weekend", normal: "dim sum $27 to $33 for 3 pieces", score: 7.7, note: "Two a la carte dim sum orders already exceed $48. The Infatuation rates Hutong 7.8, calls the dim sum excellent, and says order only dim sum, which is exactly what this deal isolates. Penalized for $18 showpiece add-ons, the whole-table rule, and recent brunch reviews reporting 30-minute gaps and lukewarm food. Book ahead.", url: "https://www.hutong-nyc.com/menus/bubbles-bao-brunch-menu/" },
+	{ rank: 15, name: "Duet Restaurant and Bakery", hood: "Mill Basin, Brooklyn", address: "6181-6183 Strickland Ave", deal: "50% off all main courses and a bottle under $99", price: "mains halved", day: "Wednesday after 5 PM", group: "Wednesday", normal: "mains $24 to $54", score: 7.7, note: "Sea bass $42 down to $21, filet $54 down to $27. The strongest raw math here and the weakest consistency: bland filet, rubbery calamari and overcooked salmon alongside praise for miso sea bass and short rib. Each guest must order a main, no sharing. Over an hour from the East Village, so this is a planned trip. The Tuesday $29.25 lobster scores much lower." },
+	{ rank: 16, name: "Casa Carmen", hood: "Flatiron, Manhattan", address: "5 W 21st St", deal: "Three-course lunch: appetizer, main, dessert or coffee", price: "$35", day: "Tuesday to Friday, 11:30 AM to 3:30 PM", group: "Tuesday", normal: "about $59 to $71 a la carte", score: 7.7, note: "Best order is ceviche verde, enchiladas verdes or chiles rellenos, and churros, with no supplements. Branzino adds $7 and hanger steak adds $8, so the appealing mains really cost $42 to $43. Google 4.5 from 279 reviews, OpenTable food 4.5. Generous enchiladas, strong ceviche, some dry meat complaints." },
+	{ rank: 17, name: "Black Forest Brooklyn", hood: "Fort Greene, Brooklyn", address: "733 Fulton St", deal: "Half off all wine bottles", price: "$28 to $38.50 a bottle", day: "Wednesday", group: "Wednesday", normal: "bottles $56 to $77", score: 7.7, note: "Two of the deal bottles are 1L, a third more wine than standard, which is the amount edge. The Infatuation rates it 7.9, praising thin craggly schnitzel, spatzle, sausages and fries. Portions are huge and shareable. Base bottle prices are high for the categories, so half off is fair restaurant pricing rather than below retail. Best with a group.", url: "https://www.blackforestbrooklyn.com/happenings" },
+	{ rank: 18, name: "Z-Two", hood: "Tottenville, Staten Island", address: "2925 Veterans Rd W", deal: "Two complete dinners, soup or salad, entree and dessert each", price: "$29.95 total", day: "Monday, 4 to 8 PM", group: "Monday", normal: "two entrees alone $46 to $60", score: 7.7, note: "About $14.98 per person for three courses, roughly 45% to 55% off if regular dishes qualify. Google 4.2 to 4.3, portion reviews are strong: huge portions, seafood linguine enough for two. Quality is diner comfort food with real inconsistency. The qualifying entree list is unpublished, so call first. If only sandwiches qualify, this drops sharply." },
+	{ rank: 19, name: "Gran Torino", hood: "Williamsburg, Brooklyn", address: "131 Berry St", deal: "Late window half-price bottles plus $10 Margherita", price: "$10 pizza, bottles halved", day: "Sunday 8 PM to close, Monday to Thursday 9:30 PM to close", group: "Weekend", normal: "Margherita $17, bottles $48 to $64", score: 7.6, note: "Sunday 8 PM is the earliest start of the week. Pizza is solid Neapolitan rather than destination level, and negatives are mostly seating rules, minimums and cramped tables. For three or four people sharing a bottle this ranks near the top. Solo without a bottle it drops sharply.", url: "https://grantorinonyc.com/" },
+	{ rank: 20, name: "Boske", hood: "Astoria, Queens", address: "28-43 Steinway St", deal: "90 minutes unlimited ribeye, fries, yuca fries and salad, 2-for-1 drinks", price: "$30", day: "Thursday, 5 PM to midnight", group: "Thursday", normal: "8 oz churrasco $32, ribeye and shrimp $42", score: 7.5, note: "Two decent rounds plus included sides clear $30 easily. All-you-can-eat diners call the steak tender and well seasoned, but temperature misses repeat, including a third round overcooked after two good ones. Reservations required, dine-in only, no take-home. Slow refills inside 90 minutes are the cap risk." },
+	{ rank: 21, name: "Lenny's Clam Bar", hood: "Howard Beach, Queens", address: "161-03 Cross Bay Blvd", deal: "Anniversary rollback: calamari, mussels, baked clams, fried shrimp, linguine with clam sauce", price: "$14.95 each", day: "Daily, January 4 to March 16, 2027", group: "Weekend", normal: "calamari $25.95, linguine $26.95, mussels $21.95", score: 7.5, note: "32% to 45% off the best items at a family-owned seafood spot since 1974. Google 4.4 from about 3,348 reviews. Reviewers praise big meaty baked clams, big calamari plates and huge portions with leftovers. It is per item, so a full meal is two items at $29.90. Not valid Valentine's Day, takeout adds $1 an item." },
+	{ rank: 22, name: "Giovanni's Brooklyn Eats", hood: "South Slope, Brooklyn", address: "1666 8th Ave", deal: "Early bird three-course dinner, half-price bottles Monday", price: "$29.95", day: "Monday to Thursday, 4 to 6 PM", group: "Monday", normal: "about $45 a la carte", score: 7.5, note: "Starter, mostly pasta entree and gelato, about a third off, with chicken piccata or salmon for $5 more. Google 4.5 from about 1,078 reviews. Generous portions, meatballs, lasagna and homemade pasta praised. Penalties are the 4 to 6 PM window, gelato-only dessert, and a 3.95% non-cash fee.", url: "https://www.giovannisbrooklyneats.com/weekly-specials" },
+	{ rank: 23, name: "Cafe Luluc", hood: "Cobble Hill, Brooklyn", address: "214 Smith St", deal: "Mussels and fries Monday, pasta Tuesday, half-price wine Wednesday", price: "$14.95 mussels, $12 pasta", day: "Monday to Wednesday", group: "Monday", normal: "mussels $22", score: 7.4, note: "A full mussels and fries meal for under $15, and $12 pasta the next night. Google 4.3 from 1,690 reviews, Yelp 3.9, a split that fits a cash-only, walk-ins-only room. Mussels and Tuesday pasta both get specific praise. Main complaint is inconsistent food outside the famous pancakes. Cash only, ATM inside." },
+	{ rank: 24, name: "Downtown Social", hood: "East Village, Manhattan", address: "149 2nd Ave", deal: "$1 wings Monday, $2 tacos Tuesday", price: "$1 wings, $2 tacos", day: "Monday and Tuesday from 7 PM", group: "Monday", normal: "six wings $12.99", score: 7.4, note: "Ten wings is a $10 protein-heavy meal, about 54% off per wing, five-wing minimum, in-house only. Google 4.2, Yelp 3.2, a split that usually means scene and service complaints drag the food score. Reviewers praise the tacos, wings and prices. Sports bar quality, excellent amount per dollar.", url: "https://www.downtownsocialnyc.com/specials/" },
+	{ rank: 25, name: "The Rabbit Hole", hood: "Astoria, Queens", address: "38-04 Broadway", deal: "Half off burgers and steaks", price: "burgers $7.50 to $8.50, steak frites $12", day: "Tuesday", group: "Tuesday", normal: "burgers $15 to $17, steak frites $24", score: 7.4, note: "Pat LaFrieda beef, burgers with fries, sweet potato fries or salad. A $12 steak frites is strong amount per dollar. Reviews are the drag: about 4.2 across roughly 395 Google reviews, and steak opinions split hard, some rave, others call it poor quality. Discount is real, execution is a coin flip.", url: "https://www.therabbithole.nyc/" },
+	{ rank: 26, name: "Toast 125", hood: "Morningside Heights, Manhattan", address: "3157 Broadway", deal: "Pasta, salad, wine and garlic bread Wednesday, half-price bottles Tuesday", price: "$15", day: "Tuesday and Wednesday", group: "Wednesday", normal: "not posted", score: 7.4, note: "A full meal with a drink for $15, Wednesday 5 to 10 PM. Google 4.3 from 765 reviews, portions repeatedly called enormous and generous for the price. Quality is comfort-food level with real misses: a cold seafood pasta, a flavorless Caesar, slow food on one visit. Amount carries this score, not cooking." },
+	{ rank: 27, name: "Siren", hood: "South Slope, Brooklyn", address: "687 5th Ave", deal: "Half off all wine bottles", price: "$26 to $36 a bottle", day: "Wednesday, 5 to 10 PM", group: "Wednesday", normal: "bottles $52 to $72", score: 7.4, note: "About $5.20 to $7.20 per glass equivalent against $14 to $18 by the glass. A bottle for roughly two glasses is the arbitrage, Chablis and Albarino at $36 are the best quality per dollar. The Infatuation rates Siren 7.7. Food is full price and is the tax, pastas $22 to $36. Small room, book.", url: "https://www.sirenbk.com/specials/wine-wednesdays" },
+	{ rank: 28, name: "Piccolo Morini", hood: "Nolita, Manhattan", address: "40 Kenmare St", deal: "Ten handmade pastas", price: "$15", day: "Monday, 8 PM to close", group: "Monday", normal: "$18 to $29", score: 7.2, note: "About 40% off the average normal price, best on the $29 cappelletti and tagliatelle. Deal-item praise is consistent for cappelletti, tagliatelle and garganelli. Google 4.8 from 471 reviews looks somewhat inflated against The Infatuation at 6.8, and portions were called a bit tiny. Late start, reserve.", url: "https://www.piccolomorini.com/menus/" },
+	{ rank: 29, name: "AKB at Archer Hotel", hood: "Midtown, Manhattan", address: "45 W 38th St", deal: "Angus burger with pork belly, egg, cheddar and hand-cut fries", price: "$13", day: "Monday, 3 to 10 PM", group: "Monday", normal: "$20 lunch special with beer", score: 7.2, note: "A richer build than a standard bar burger, and within a thin review sample the burger is the standout, one review calling it criminally good and a fantastic deal. Only 24 Google reviews, unproven by the framework below, so the score already carries a thin-evidence discount. Wednesday half-price wine runs 4 to 7 PM.", url: "https://archerhotel.com/new-york/akb-hotel-bar" },
+	{ rank: 30, name: "Cantina Rooftop", hood: "Hell's Kitchen, Manhattan", address: "605 W 48th St", deal: "Unlimited tacos, 90 minutes", price: "$25", day: "Tuesday, 5 to 11 PM", group: "Tuesday", normal: "three tacos $19 to $22", score: 7.2, note: "Pays off at six or more tacos, and birria at $22 for three is the order to beat. Google 4.5 from 9,700-plus reviews, birria called a standout, but it is a party room optimized for volume. Reservation required, auto gratuity, and $18 margaritas claw value back. Eat eight birria tacos and skip drinks, or skip the deal.", url: "https://cantinarooftop.com/tacos-hells-kitchen" },
+	{ rank: 31, name: "Phebe's Tavern", hood: "East Village, Manhattan", address: "359 Bowery", deal: "Burgers Monday, bar pizza Tuesday", price: "$10 burgers, $10.35 pizza", day: "Monday and Tuesday", group: "Monday", normal: "burger $19", score: 7.1, note: "About 47% off, and the classic burger comes with hand-cut fries. Burger-specific reviews beat the overall scores: fat, meaty, well-seasoned patty cooked to temperature, crispy fries, portions big enough to take half home. Google about 4.3, Yelp 3.5. Tavern since 1968, Bengals game days get packed.", url: "https://www.phebesnyc.com/" },
+	{ rank: 32, name: "Cebu Bar and Bistro", hood: "Bay Ridge, Brooklyn", address: "8801 3rd Ave", deal: "Steak frites au poivre plus a martini", price: "$39", day: "Monday", group: "Monday", normal: "not posted", score: 7.1, note: "A 14 oz steak with fries and a cocktail for $39 is below what most Manhattan brasseries charge for the steak alone. Google about 4.3, OpenTable food 4.4 but value only 3.4 at normal prices. Steak night reviews are strong. The biggest ticket on this list and a long R train ride, so it is a destination trip." },
+	{ rank: 33, name: "Mable's Smokehouse", hood: "Williamsburg, Brooklyn", address: "44 Berry St", deal: "All-you-can-eat ribs Wednesday, all-you-can-eat wings Thursday", price: "$35 ribs, $25 wings", day: "Wednesday and Thursday, noon to 9 PM", group: "Wednesday", normal: "half slab platter $37, wings $15", score: 7.1, note: "Proven, consistent barbecue since 2011, Google about 4.4, ribs repeatedly tender and meaty. The discount is thin because normal pricing is close: ribs need well over a half slab inside a one-hour cap with sides apparently excluded, and wings need about two orders to break even. No sharing, no to-go boxes.", url: "https://mablessmokehouse.com/brooklyn-williamsburg-brooklyn-mable-s-smokehouse-happy-hours-specials" },
+	{ rank: 34, name: "Mason Jar", hood: "Midtown East, Manhattan", address: "43 E 30th St", deal: "2-for-1 crispy chicken sandwiches Thursday, bacon cheeseburgers Wednesday", price: "$19 for two", day: "Wednesday and Thursday", group: "Thursday", normal: "$19 each", score: 7.0, note: "Two sandwiches for the price of one, portions described as large, a clean 50% food discount near Grand Central. Quality limits it: burger reviews range from cooked perfectly to merely alright, and chicken sandwich reviews include not impressed and one overcooked. Fries cost $3 extra and a drink purchase is required.", url: "https://masonjarny.com/new-york-midtown-mason-jar-nyc-happy-hours-specials" },
+	{ rank: 35, name: "Macoletta", hood: "Astoria, Queens", address: "28-15 24th Ave", deal: "Half off wine bottles over $50", price: "$25.50 to $32.50 a bottle", day: "Thursday", group: "Thursday", normal: "eligible bottles $51 to $65", score: 7.0, note: "A half-price $55 bottle is two glasses for a full bottle. The Infatuation rates Macoletta 7.5 and pizza quality is the draw, brick oven crust and fresh mozzarella. Google 4.9 from about 4,600 reviews is the suspicious pattern in the framework below, treat it as inflated. The $50 threshold excludes most of the list, which is the main penalty." },
+	{ rank: 36, name: "Dive Bar LIC", hood: "Long Island City, Queens", address: "33-10 36th Ave", deal: "Steak frites, glazed pork ribs, martinis", price: "$20 steak frites, $10 ribs, $9 martinis", day: "Wednesday", group: "Wednesday", normal: "steak $28 to $32, martini $16", score: 7.0, note: "Steak is 29% to 38% off and martinis about 44% off. Google 4.3 from about 515 reviews, praise clusters on wings, sliders, tacos and cocktails, not steak. Cut, ounces and rib portion are undocumented, and an older menu mentioned an 18% service fee. Ask about steak size and fees before ordering. Under 6 oz, this drops off the list.", url: "https://divebarlic.com/happy-hour" },
+];
+
+const groups = ["Monday", "Tuesday", "Wednesday", "Thursday", "Weekend"];
+const groupTitles: Record<string, string> = {
+	Monday: "Monday restaurant deals in NYC",
+	Tuesday: "Tuesday restaurant deals in NYC",
+	Wednesday: "Wednesday restaurant deals in NYC",
+	Thursday: "Thursday restaurant deals in NYC",
+	Weekend: "Friday, Saturday and Sunday restaurant deals in NYC",
+};
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const maps = (d: Deal) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.name} ${d.address} New York NY`)}`;
+const byDay = [
+	{ day: "Monday", rank: 1 },
+	{ day: "Tuesday", rank: 5 },
+	{ day: "Wednesday", rank: 6 },
+	{ day: "Thursday", rank: 2 },
+	{ day: "Friday", rank: 16 },
+	{ day: "Saturday", rank: 14 },
+	{ day: "Sunday", rank: 4 },
+];
+const itemList = {
+	"@context": "https://schema.org",
+	"@type": "ItemList",
+	name: title,
+	numberOfItems: deals.length,
+	itemListOrder: "https://schema.org/ItemListOrderDescending",
+	itemListElement: deals.map((d) => ({
+		"@type": "ListItem",
+		position: d.rank,
+		item: {
+			"@type": "Restaurant",
+			name: d.name,
+			address: `${d.address}, ${d.hood}, New York, NY`,
+			url: `https://jackmaguire.org/blog/best-nyc-restaurant-deals-by-day/#${slug(d.name)}`,
+		},
+	})),
+};
+---
+
+<PlainStandaloneBlog title={title} description={description} pubDate={pubDate} datePublished="2026-12-17">
+	<script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+	<style>
+		.table-wrap { overflow-x: auto; margin: 0 0 1.5rem; }
+		.table-wrap table { border-collapse: collapse; min-width: 720px; width: 100%; }
+		.table-wrap th, .table-wrap td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+		.meta { margin: 0 0 0.75rem; }
+		.jump { margin: 0 0 1.5rem; }
+	</style>
+
+	<p>Ranked by food amount and quality versus price. Every deal scored 7.0 or above out of 10, checked December 16 to 17, 2026. No dollar-oyster-only deals, no corkage deals, no viral lines.</p>
+	<p>Published December 17, 2026. Updated December 17, 2026. Prices are before tax and tip unless noted. Deals change, so confirm before a long trip.</p>
+
+	<h2>Quick answer: the best NYC restaurant deals right now</h2>
+	<p>The best restaurant deal in NYC right now is Jake's Steakhouse in Riverdale, a $6 half-pound burger on Mondays, followed by Mile End in Boerum Hill, $10 tenders, fries and beer on Thursdays, and Lupo Rosso in Long Island City, buy one pizza get one free Monday to Thursday. Best Tuesday deal is Leuca in Williamsburg, buy one pizza get one free. Best Wednesday deal is Republica in Inwood, $49 all-you-can-eat parrillada. Best weekend deal is Fumo on the Upper West Side, $14 full-size pasta Sunday and Monday.</p>
+	<ul>
+		<li>Best overall: Jake's Steakhouse, $6 burger, Monday, score 9.1.</li>
+		<li>Best Monday deal: Jake's Steakhouse, $6 burger, Riverdale.</li>
+		<li>Best Tuesday deal: Leuca, buy one pizza get one free, Williamsburg.</li>
+		<li>Best Wednesday deal: Republica, $49 all-you-can-eat parrillada, Inwood.</li>
+		<li>Best Thursday deal: Mile End, $10 tenders, fries and beer, Boerum Hill.</li>
+		<li>Best weekend deal: Fumo, $14 pasta, Sunday, Upper West Side.</li>
+		<li>Best all-you-can-eat: Republica Wednesday, then Boske $30 unlimited ribeye Thursday in Astoria.</li>
+		<li>Best half-price wine: Grey Lady Wednesday, bottles $52 to $85 halved, Lower East Side.</li>
+		<li>Cheapest full meal: Downtown Social, ten $1 wings for $10 on Monday, East Village.</li>
+	</ul>
+
+	<h2>Best restaurant deal for each day of the week</h2>
+	<div class="table-wrap">
+		<table>
+			<thead><tr><th>Day</th><th>Best deal</th><th>Restaurant</th><th>Neighborhood</th><th>Price</th><th>Score</th></tr></thead>
+			<tbody>
+				{byDay.map((row) => {
+					const d = deals.find((x) => x.rank === row.rank)!;
+					return <tr><td>{row.day}</td><td><a href={`#${slug(d.name)}`}>{d.deal}</a></td><td>{d.name}</td><td>{d.hood}</td><td>{d.price}</td><td>{d.score.toFixed(1)}</td></tr>;
+				})}
+			</tbody>
+		</table>
+	</div>
+
+	<h2>All 36 NYC restaurant deals, ranked by value</h2>
+	<p class="jump">Jump to: <a href="#monday">Monday</a> · <a href="#tuesday">Tuesday</a> · <a href="#wednesday">Wednesday</a> · <a href="#thursday">Thursday</a> · <a href="#weekend">Weekend</a> · <a href="#how-i-scored-these-deals">How I scored these deals</a> · <a href="#deals-i-cut-and-why">Deals I cut</a> · <a href="#faq">FAQ</a></p>
+	<div class="table-wrap">
+		<table>
+			<thead><tr><th>Rank</th><th>Restaurant</th><th>Neighborhood</th><th>Deal</th><th>Price</th><th>Day</th><th>Normal price</th><th>Score</th></tr></thead>
+			<tbody>
+				{deals.map((d) => (
+					<tr>
+						<td>{d.rank}</td>
+						<td><a href={`#${slug(d.name)}`}>{d.name}</a></td>
+						<td>{d.hood}</td>
+						<td>{d.deal}</td>
+						<td>{d.price}</td>
+						<td>{d.day}</td>
+						<td>{d.normal}</td>
+						<td>{d.score.toFixed(1)}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	</div>
+
+	{groups.map((g) => (
+		<section>
+			<h2 id={g.toLowerCase()}>{groupTitles[g]}</h2>
+			{deals.filter((d) => d.group === g).map((d) => (
+				<article>
+					<h3 id={slug(d.name)}>{d.rank}. {d.name}, {d.hood}: {d.deal}, {d.price}</h3>
+					<p class="meta"><strong>{d.day}.</strong> {d.address}, {d.hood}. Normal price: {d.normal}. Score {d.score.toFixed(1)}/10. Checked December 2026. <a href={maps(d)}>Google Maps</a>{d.url && <> · <a href={d.url}>Venue deal page</a></>}</p>
+					<p>{d.note}</p>
+				</article>
+			))}
+		</section>
+	))}
+
+	<h2 id="how-i-scored-these-deals">How I scored these deals</h2>
+	<p>Each deal is scored out of 10: amount of food per dollar 40%, reviewed quality 40%, discount versus normal price 20%. I read user reviews for the actual deal item, not just the restaurant, and penalized caps, required extra purchases, tiny portions, and quality complaints about the deal itself. Service and price complaints weigh less than food complaints.</p>
+	<p>Google rating and review count are judged together. 35 to 200 reviews at 4.8 or above is the sweet spot. 2,000 or more reviews at 4.8 or above is suspicious. A 4.0 to 4.7 rating can still be great when complaints are about noise, service style, or regular prices rather than food. One to 35 very high reviews is unproven.</p>
+	<p>Excluded on purpose: dollar-oyster-only deals, because they are easy to find in NYC, corkage deals, crazy-line or already-viral deals, chain promos, and voucher-site deals. Anything scoring below 7.0 was cut. Where a term could not be verified, the entry says so.</p>
+
+	<h2 id="deals-i-cut-and-why">Deals I cut, and why</h2>
+	<p>Fourteen deals scored below 7.0 and were cut: Blend Williamsburg (6.8, cold tacos, watered drinks), Bella Luna (6.8 solo, bottle saving eaten by a full-price entree), Turtle Bay Tavern (6.8, unclear which burger the $10 covers), Stout NYC gift cards (6.6, fair pub food, nothing exceptional), Chez Oskar (6.3, recent Tuesday mussels called bland and mushy), Mikihana (6.3, all-you-can-eat tier pricing conflicts), Cafe du Soleil (6.0, saving is one free drink), The Grand Astoria (6.0, half off unconfirmed base prices), AVO TACO gift cards (6.0, discounted price matches their own Taco Tuesday), unscreened NYC Restaurant Week (5.7 typical, screened picks only), Uva Next Door (5.6, $5 martini gated by a small-portion full-price main), East Village Pizza Dubai slice (5.0, premium novelty, no discount), Brooklyn Beso (4.8, mandatory appetizers shrink the saving), and Vida Verde (4.6, tiny tacos, small chewy fajitas).</p>
+
+	<h2 id="faq">FAQ</h2>
+	<h3>What is the best restaurant deal in NYC right now?</h3>
+	<p>Jake's Steakhouse in Riverdale, a $6 half-pound prime burger on Mondays, score 9.1. Next are Mile End in Boerum Hill, $10 tenders, fries and beer on Thursdays, and Lupo Rosso in Long Island City, buy one pizza get one free Monday to Thursday.</p>
+	<h3>What are the best Monday restaurant deals in NYC?</h3>
+	<p>Jake's Steakhouse $6 burger in Riverdale, Lupo Rosso buy one pizza get one free in Long Island City, Grey Lady $20 burger and martini on the Lower East Side, and Sac's Place $35 three-course in Astoria. Monday is the deepest day on this list, with 12 deals.</p>
+	<h3>What are the best Tuesday restaurant deals in NYC?</h3>
+	<p>Leuca buy one pizza get one free in Williamsburg, Eastpoint $3 tacos in the East Village, BigTiny two mussels orders plus a drink for $32 in Carroll Gardens, and Someday Bar $3 rotating tacos in Boerum Hill.</p>
+	<h3>Where can I get half-price wine bottles in NYC, and on which days?</h3>
+	<p>Grey Lady on the Lower East Side, Wednesdays, bottles $52 to $85 halved. Black Forest Brooklyn in Fort Greene, Wednesdays, including 1L bottles. Siren in South Slope, Wednesdays, $26 to $36 a bottle. Macoletta in Astoria, Thursdays, half off bottles over $50. Gran Torino in Williamsburg, late window, half-price bottles with a $10 Margherita.</p>
+	<h3>What are the best all-you-can-eat deals in NYC?</h3>
+	<p>Republica in Inwood, $49 all-you-can-eat parrillada Wednesday and Thursday. Boske in Astoria, $30 unlimited ribeye for 90 minutes on Thursdays. Hutong in Midtown East, $48 unlimited dim sum brunch Saturday and Sunday. Mable's Smokehouse in Williamsburg, $35 all-you-can-eat ribs Wednesday and $25 wings Thursday. Cantina Rooftop, $25 unlimited tacos Tuesdays, pays off at six or more tacos.</p>
+	<h3>What is the cheapest full meal on this list?</h3>
+	<p>Downtown Social in the East Village, ten $1 wings for $10 on Mondays. Then Mile End, $10 tenders, fries and beer on Thursdays, and Phebe's Tavern, $10 burger with fries on Mondays.</p>
+	<h3>Do these deals require reservations?</h3>
+	<p>Boske requires reservations. Hutong, Leuca, BigTiny, Siren and Cantina Rooftop are worth booking. Most Monday and Tuesday bar deals are walk-in. Entries note where a small room or a cap makes booking the safer move.</p>
+	<h3>Are prices before tax and tip?</h3>
+	<p>Yes, unless an entry says otherwise. Auto gratuity and service fees are flagged where reviews or menus reported them, including Cantina Rooftop and a possible fee at Dive Bar LIC.</p>
+	<h3>How often is this list updated, and how are deals checked?</h3>
+	<p>Deals were checked December 16 to 17, 2026 against venue sites, menus, and user reviews of the deal item. The list is rechecked when deals end or terms change, and the update log below records what changed. The updated date only moves on a real recheck.</p>
+	<h3>Why are there no $1 oyster or corkage deals?</h3>
+	<p>Dollar oysters are easy to find in NYC and do not qualify on their own. Corkage deals were excluded by rule. Every deal here is a meal, a bottle, or a package with real amount and quality evidence behind the price.</p>
+
+	<h2>Update log</h2>
+	<ul>
+		<li>December 17, 2026: Published. 36 deals scoring 7.0 or above, checked December 16 to 17, 2026. Fourteen deals below 7.0 cut and listed above.</li>
+	</ul>
+</PlainStandaloneBlog>
