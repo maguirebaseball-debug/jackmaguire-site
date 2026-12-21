@@ -94,6 +94,11 @@ figure svg{display:block;width:100%;height:auto}
  th{font-size:.78rem}td{font-size:.89rem}
 }
 @media(max-width:340px){.speeds dd{font-size:10vw}.speeds small{font-size:.74rem}}
+@media(max-width:300px){
+ .tabs button{font:700 clamp(14px,6vw,17px)/1.2 var(--display)}
+ .speeds dt{font-size:.745rem}.speeds>div{justify-content:flex-start}
+ .route{font-size:.875rem;text-wrap:balance}h1{font-size:10vw}
+}
   </style>
 </head>
 <body>
@@ -103,7 +108,7 @@ figure svg{display:block;width:100%;height:auto}
     <time datetime="2026-12-21" class="date">Dec 21, 2026</time>
   </div>
   <h1>Northeast Regional <em>183</em></h1>
-  <p class="route">New York Penn to BWI · 196 mi · 7 stops before BWI</p>
+  <p class="route">New York to BWI · 196 mi · 7 stops</p>
   <dl class="speeds" aria-label="Speeds in miles per hour">
     <div><dt id="speedLabel">Last report</dt><dd><span id="speed">54</span> <small>mph</small></dd></div>
     <div><dt>Planned avg.</dt><dd>63.2 <small>mph</small></dd></div>
@@ -113,7 +118,7 @@ figure svg{display:block;width:100%;height:auto}
   <details id="log">
     <summary><span>Speed by stop</span></summary>
     <p id="actual">Average through Newark Penn · 31.6 mph</p>
-    <p class="notes">The schedule allows 3h 06m to BWI. That includes 13 minutes at stations. Between stops, the planned average is 68 mph.</p>
+    <p class="notes">The schedule allows 3h 06m to BWI. That includes 13 minutes at seven intermediate stops. Between stops, the planned average is 68 mph.</p>
     <table aria-label="Average speed on each leg in miles per hour">
       <thead><tr><th scope="col">Leg ending at</th><th scope="col">Miles</th><th scope="col">Plan</th><th scope="col">Actual</th></tr></thead>
       <tbody id="legs"></tbody>
@@ -122,7 +127,7 @@ figure svg{display:block;width:100%;height:auto}
   </details>
   <section class="equipment">
     <h2>Typically <em>8–10</em> passenger cars</h2>
-    <p class="notes" id="qualifier">Car 82709 was spotted on board. The full car count and locomotive assignment are unconfirmed.</p>
+    <p class="notes" id="qualifier">Train 183 includes coach 82709. Today’s total car count and locomotive are unconfirmed.</p>
     <div class="tabs" role="tablist" aria-label="Train details">
       <button type="button" role="tab" id="tab-cars" aria-controls="panel-cars" aria-selected="true">Car 82709</button>
       <button type="button" role="tab" id="tab-power" aria-controls="panel-power" aria-selected="false" tabindex="-1">Locomotive</button>
@@ -149,7 +154,7 @@ figure svg{display:block;width:100%;height:auto}
         </svg>
       </figure>
       <h2>Amfleet I <em>82709</em></h2>
-      <p class="intro">This coach started out as <strong>No. 21022</strong>. Amtrak renumbered it during the Capstone upgrade. Its maintenance record shows a Level 2 overhaul in September 2015.</p>
+      <p class="intro">This coach started out as <strong>No. 21022</strong>. Amtrak renumbered it during the Capstone upgrade. Amtrak completed a Level 2 overhaul in September 2015. <a href="https://www.rrpicturearchives.net/pictures/4274981">See 82709 two months earlier</a>.</p>
       <dl class="specs">
         <div><dt>Amtrak class</dt><dd>Capstone coach (ADA)</dd></div>
         <div><dt>Fleet code</dt><dd>AS</dd></div>
@@ -163,7 +168,7 @@ figure svg{display:block;width:100%;height:auto}
         <div><dt>Seat pitch</dt><dd>39 in between rows</dd></div>
         <div><dt>Outlets</dt><dd>Two per seat pair · 120 V</dd></div>
       </dl>
-      <p class="insight"><strong>Does it have a name?</strong> No individual name is listed for 82709. Its original type was called an Amcoach. The number by the door stays with the car as it moves between trains.</p>
+      <p class="insight"><strong>Does it have a name?</strong> No individual name is listed for 82709. Its original type was called an Amcoach. Train numbers change with the route. The car number stays with the coach.</p>
       <div class="example">
         <h3>How long is the train?</h3>
         <p class="notes">Select an example passenger car count.</p>
@@ -271,6 +276,7 @@ figure svg{display:block;width:100%;height:auto}
     <p class="notes">Reported speed is a single reading. The trip average runs from New York departure to the last confirmed arrival. This page checks Amtraker once a minute while visible, until BWI. The timestamp shows the last train report.</p>
     <p class="notes">The door number identifies car 82709. The build dates cover the Amfleet I series. The exact build date of this car is unknown. The seating figures come from Amtrak’s 2025 Capstone plans for cars 82500–82999.</p>
     <a href="https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/businessplanning/Amtrak-Equipment-Asset-Line-Plan-FY20-24.pdf#page=102">Amtrak · roster entry for 82709</a>
+    <a href="https://rrpicturearchives.net/rollingstock/amtk-82709/1013912">Railroad Picture Archives · photos of 82709</a>
     <a href="https://on-track-on-line.net/amtkrinf-abtn-amfleet-firstlast.shtml">On Track On Line · original number 21022</a>
     <a href="https://www.on-track-on-line.net/amtkrinf-capstone.shtml">On Track On Line · Capstone conversions</a>
     <a href="https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/monthlyperformancereports/Amtrak-Monthly-Performance-Report-September-2015-Preliminary-Unaudited.pdf#page=30">Amtrak · September 2015 overhaul log</a>
