@@ -1,7 +1,7 @@
 ---
 title: "NYC Omakase Value: Quality Against Price for 151 Counters"
 description: "Every open sushi omakase counter in the five boroughs, scored on fish, technique and execution, then compared with what the market charges for that quality."
-pubDate: 2026-05-22
+pubDate: 2026-12-20T20:00:00Z
 updatedDate: 2026-12-20T20:00:00Z
 tags: ["nyc", "food"]
 showHeader: true
