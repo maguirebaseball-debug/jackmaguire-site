@@ -133,16 +133,23 @@ h1{font:700 clamp(1.875rem,8.55vw,2.5rem)/1.15 var(--display);letter-spacing:-.0
   .maps{gap:7px}
   .maps a{font-size:.93rem;min-height:46px;padding:9px 3px}
 }
+.train-link{display:inline-flex;align-items:center;gap:inherit;min-height:44px;margin-block:-10px;min-width:0}
+.train-link:hover,.train-link:active{color:var(--amber)}
+.service time{white-space:nowrap}
+@media(max-width:340px){.train-link{gap:5px}.service{font-size:.945rem}}
 </style>
 </head>
 <body>
 <main>
   <section aria-label="Train arrival">
     <div class="service">
+      <a class="train-link" href="/bwi-183/train/" aria-label="Northeast Regional 183 train details">
       <svg width="23" height="24" viewBox="0 0 24 24" class="icon" aria-hidden="true">
         <rect x="4.5" y="2" width="15" height="16.8" rx="4"/><path d="M4.5 11.8h15M12 6v5.6M5 6h14M8.7 19l-3 3m9.6-3 3 3M8 21h8"/><path stroke-width="2.4" d="M8.3 15.3h.1m7.2 0h.1"/>
       </svg>
       <span>Northeast Regional <b>183</b></span>
+      <svg width="17" height="17" class="icon info" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9.4v4.4m0-7.7v.1"/></svg>
+      </a>
       <time class="mono" datetime="2026-12-21">Dec 21</time>
     </div>
     <div aria-live="polite" aria-atomic="true">
