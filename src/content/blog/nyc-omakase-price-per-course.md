@@ -1,8 +1,8 @@
 ---
-title: "NYC Omakase Prices: Best Values by Course Count"
-description: "Compare 51 NYC omakase restaurants by menu length and price per course or counted item. October checks update selected menus; other prices remain a May 2026 snapshot."
+title: "NYC Omakase Value: Quality Against Price for 151 Counters"
+description: "Every open sushi omakase counter in the five boroughs, scored on fish, technique and execution, then compared with what the market charges for that quality."
 pubDate: 2026-05-22
-updatedDate: 2026-10-02T08:00:00Z
+updatedDate: 2026-12-20T20:00:00Z
 tags: ["nyc", "food"]
 showHeader: true
 ---
@@ -11,235 +11,235 @@ showHeader: true
 
 *Photo by Jack Maguire, March 2026*
 
-Omakase is the most pricing-opaque food category in New York. A 12-course meal can cost $50 or $200 depending entirely on which counter you sit at. Restaurant websites rarely explain why. Most listicles sort by reputation or vibe, which tells you nothing about whether you're getting value.
+Omakase is the most pricing-opaque food category in New York. A 12-course meal can cost $50 or $200 depending entirely on which counter you sit at. Restaurant websites rarely explain why.
 
-I wanted a different frame: price against the length of the meal, organized by how many courses or listed pieces you get.
+The first version of this list ranked counters by price per course. That was the wrong frame. A course of hamachi and a course of aged nodoguro are not the same thing, so dividing by course count rewards the places that pad the menu with cheap pieces.
 
-This list began as a May 2026 snapshot, not a live price list. I started with the [2026 NYC Omakase List from The Sushi Legend](https://thesushilegend.com/nyc-omakase-list-2026/), a dataset of approximately 150 active NYC omakase restaurants. Its course counts are estimates and can change nightly. I cross-checked prices against [The Infatuation's under-$100 omakase guide](https://www.theinfatuation.com/new-york/guides/best-sushi-nyc-under-100), restaurant websites, [Food and Spot reviews](https://www.foodandspot.com/articles/restaurants-and-bars/restaurants/uka-omakase-nyc), and Resy in May. On October 2, I rechecked the official menus for Sendo, Sushi by Bou, Sushi W, Tsumo, and SoZo, plus Yamashiro's current booking listing. Other prices and course counts below remain May figures. Check the restaurant or booking page before you go.
+This version asks a different question: given the fish, the technique and the level of execution at a counter, what does New York usually charge for that, and is this place above or below it?
 
-This covers traditional Japanese sushi omakase only. All-you-can-eat formats (SourAji, Shinsen, Hatsu Omakase), non-Japanese omakase, and cocktail or vegan variations are not included. Kaiseki elements, dessert courses, and standard supplements within a traditional omakase are fine. Those are part of the format.
+## How the list was built
 
-I haven't eaten at all of these. Some I've been to. The rankings are data, not tasting notes.
+| Step | What it covers |
+|---|---|
+| Universe | Google Maps search for omakase across all five boroughs, run on a grid on December 20, 2026. 964 places came back, 550 inside city limits. |
+| Filter | Kept traditional Japanese sushi omakase that is open now. Dropped all-you-can-eat, hand roll bars, takeout boxes, non-sushi omakase (tempura, wagyu, yakitori, Nikkei) and closed or temporarily closed counters. 151 remain. |
+| Menu data | Price, course count, portions, fish, technique, sourcing and chef background for each counter, pulled from Google reviews and listings through Google Maps' Ask Maps. Headline picks were checked against booking pages and the Michelin Guide. |
+| Price used | The cheapest full dinner omakase. Lunch and upgrade menus are noted where they matter. |
 
-## Best NYC Omakase Values
+## How quality is scored
 
-These picks mix October 2 menu checks with historical May listings. The label beside each pick shows which figures were rechecked.
+Every counter gets the same 100-point score.
 
-| Pick | Listing | Best for |
-|------|---------|----------|
-| [Sushi W lunch](#tier-a-10-to-13-courses) | 12 listed items, $38, $3.17 per item, checked Oct 2 | Lowest current listed price per counted item |
-| [Sendo](#tier-a-10-to-13-courses) | 10-13 listed components, $36-53, $3.60-4.08 per component, checked Oct 2 | Fast-casual counter |
-| [Uka Omakase](#tier-b-14-to-17-courses) | 16 courses, $56, $3.50 per course, May listing | Lowest historical seated value |
-| [Yamashiro](#tier-c-18-to-20-courses) | 19 courses, $108, $5.68 per course, booking listing checked Oct 2 | Extended format |
-| [Sushi Nakazawa](#tier-d-21-courses) | 21 courses, $190, about $9.05 per course, May listing | Lowest price in the 21+ tier |
+| Part | Points | What earns them |
+|---|---|---|
+| Ingredients | 40 | Otoro and chutoro, Hokkaido or bafun uni, seasonal Japanese fish like kinmedai, nodoguro, shima aji and kohada, and fish flown in from Toyosu. Caviar, truffle, foie gras and wagyu count for very little, because they are garnish rather than sushi. |
+| Technique | 30 | Aging, kombu-jime and other cures, red vinegar (akazu) rice, rice held at temperature, nikiri brushed on each piece, and real cooked courses. Torch and topping work earns nothing extra. |
+| Execution | 30 | Michelin stars and listings, the chef's training, and a Google rating adjusted for how many reviews it has. |
 
-Jump to a course-count tier: [10-13 courses](#tier-a-10-to-13-courses) · [14-17 courses](#tier-b-14-to-17-courses) · [18-20 courses](#tier-c-18-to-20-courses) · [21+ courses](#tier-d-21-courses).
+Portions adjust the score a little. Counters where reviewers say they leave full get a 5% lift, and counters where reviewers say they leave hungry lose 7%.
 
----
+## How value is measured
 
-## How I Grouped the Tiers
+I fit a price curve through all 151 counters: for each quality score, what does New York typically charge? That gives a market rate for every counter. The last column compares the actual price with that market rate. +50% means you are getting about 50% more quality than the price would usually buy.
 
-The first problem was defining "comparable." A 10-course and a 21-course omakase aren't the same product at different prices. They're different meals entirely.
+The curve gets steeper at the top. Going from a 60 to a 75 costs about $75 more, and going from a 75 to a 90 costs about $185 more.
 
-Course counts cluster naturally into four tiers based on where the market concentrates:
+Counters are grouped by price so a $48 counter is compared with other $48 counters first.
 
-| Tier | Courses | Typical Duration | What It Is |
-|------|---------|-----------------|------------|
-| A | 10-13 | 45-70 min | Quick counter, casual pace |
-| B | 14-17 | 60-90 min | Standard dinner omakase |
-| C | 18-20 | 90-120 min | Extended, premium-ingredient heavy |
-| D | 21+ | 2+ hours | Grand omakase |
+## The lists
 
-The 13-to-14 boundary marks a real shift in pace and formality. The 17-to-18 boundary marks the jump to extended-format meals with more complex preparations. Everything at 21+ is a different category of commitment, in time and cost. Some menus publish individual nigiri and handroll counts instead of formal course totals. I show those as counted components, while the tier label reflects the approximate menu length. Price-per-course comparisons across formats are directional, not perfectly equivalent.
+### Under $80 (44 counters)
 
----
+| Restaurant | Where | Menu | Quality | Market rate | Vs market |
+|---|---|---|---|---|---|
+| Sendo | NoMad and Greenwich Village | $48, 13 courses | 54 | $105 | +119% |
+| Red Coral Sushi Omakase | 12A Pell St | $48, 10 courses | 50 | $100 | +108% |
+| Tachi | 339 W 44th St | $48, 15 courses | 49 | $93 | +94% |
+| Omakase 95 | 722 Amsterdam Ave | $49, 12 courses | 48 | $91 | +86% |
+| Oyishi Sushi | several locations | $50, 10 courses | 46 | $91 | +82% |
+| Uka Omakase | 238 E 60th St | $56, 16 courses | 50 | $100 | +79% |
+| Fuku Omakase | BYOB (No Corkage Fee) | $75, 13 courses | 58 | $124 | +65% |
+| Hatsuhana | 17 E 48th St | $79, 11 courses | 59 | $129 | +63% |
+| Shinzo Omakase | 89 E 2nd St | $69, 13 courses | 57 | $111 | +61% |
+| Tsumo | several locations | $58, 13 courses | 46 | $93 | +60% |
+| Omakase by Kun Tsuki | 400 W 50th St | $59, 13 courses | 47 | $94 | +59% |
+| Omakase Shihou | several locations | $65, 14 courses | 51 | $103 | +58% |
+| Kyuubi Sushi Omakase | 102 St Marks Pl | $58, 12 courses | 46 | $91 | +57% |
+| Kimyo Omakase | 55 5th Ave | $49, 14 courses | 30 | $74 | +51% |
+| Sushi Yashin | 381 5th Ave | $50, 11 courses | 32 | $75 | +50% |
+| Mojo East | 85 Stanton St | $55, 13 courses | 41 | $82 | +49% |
+| Shin Takumi Omakase | 44 Greenwich Ave | $58, 12 courses | 42 | $86 | +48% |
+| Sushi W | several locations | $53, 14 courses | 37 | $78 | +47% |
+| Kazumi Omakase | 31 W 8th St | $75, 13 courses | 52 | $106 | +41% |
+| Omakase by Tento | 106 Avenue B | $75, 14 courses | 52 | $100 | +33% |
+| Shiki Omakase | 71 W Houston St | $65, 12 courses | 43 | $85 | +31% |
+| Takumi Omakase | 181 Essex St | $69, 13 courses | 46 | $88 | +28% |
+| Hanaya Omakase | 630 9th Ave | $75, 13 courses | 48 | $96 | +28% |
+| Iso Good | 66-56 Myrtle Ave | $60, 13 courses | 33 | $76 | +27% |
+| Shoshin 68 | 68 Thompson St | $68, 12 courses | 42 | $83 | +22% |
+| The Chemistry Room | 130 W 47th St | $69, 12 courses | 43 | $84 | +22% |
+| Sushi by M | 300 E 5th St | $69, 12 courses | 42 | $83 | +20% |
+| Shinn East | 119 E 7th St | $69, 13 courses | 42 | $83 | +20% |
+| Sushi by Bou | several locations | $70, 12 courses | 45 | $83 | +19% |
+| Genki Omakase | 552 LaGuardia Pl Store 4 | $75, 13 courses | 43 | $87 | +16% |
+| Oita Sushi | 833 Union St | $70, 12 courses | 38 | $81 | +16% |
+| East By West Omakase | 417 W 50th St | $68, 13 courses | 37 | $78 | +15% |
+| Shogun Omakase | 295 Madison Ave #101G | $68, 12 courses | 34 | $77 | +13% |
+| Watami Sushi | 40 W 37th St | $75, 13 courses | 41 | $85 | +13% |
+| Osukaa Omakase | several locations | $79, 13 courses | 46 | $89 | +13% |
+| Douska | 63 Delancey St | $75, 12 courses | 46 | $84 | +12% |
+| Sushi Nikko | 28-17 Jackson Ave 2nd Flr | $68, 12 courses | 36 | $76 | +12% |
+| Sushi Lab Rooftop | 132 W 47th St | $69, 12 courses | 32 | $75 | +9% |
+| Yokox Omakase | 41 Avenue B | $78, 15 courses | 43 | $84 | +8% |
+| Sushi Masu | 286 Columbus Ave | $78, 14 courses | 40 | $81 | +4% |
+| Masaaki | 214-16 41st Ave | $78, 12 courses | 37 | $80 | +3% |
+| Omakase Sushi by Hiro | 552 LaGuardia Pl Store 4 | $78, 11 courses | 41 | $79 | +1% |
+| Bondi Sushi | several locations | $75, 12 courses | 32 | $74 | -1% |
+| Sushi Ginza | 1065 1st Ave | $75, 13 courses | 28 | $73 | -3% |
 
 ![Nigiri lineup on a green leaf: tuna, salmon, and white fish with wasabi and pickled ginger](/images/omakase-nigiri-row.jpg)
 
 *Photo by Jack Maguire, April 2018*
 
-## Tier A: 10 to 13 Courses
+### $80 to $149 (68 counters)
 
-The most crowded tier in the broader NYC market. This is where lunch omakase, casual counter spots, and high-turnover value plays concentrate.
-
-**Top values by price per course or counted item:**
-
-| Restaurant | Neighborhood | Courses or items | Price | $/course or item |
-|-----------|-------------|------------------|-------|------------------|
-| [Sushi W (lunch)†](https://www.sushiwny.com/) | UWS, UES, East Village | 12 items | $38 | $3.17 |
-| [Sendo†](https://www.sendo.nyc/menu) | NoMad + Greenwich Village | 10-13 items | $36-53 | $3.60-4.08 |
-| [Mojo East](https://www.theinfatuation.com/new-york/reviews/mojo-east) | Lower East Side | 13 | $55* | $4.23 |
-| [Tsumo lunch†](https://www.tsumony.com/menu) | Kips Bay + Upper West Side | 11 | $48 | $4.36 |
-| [Tsumo dinner†](https://www.tsumony.com/menu) | Kips Bay + Upper West Side | 13 | $58 | $4.46 |
-| [Sushi Yashin](https://www.yelp.com/biz/sushi-yashin-brooklyn) | Park Slope | 11 | $50 | $4.55 |
-| [Sushi Masu](https://www.yelp.com/biz/sushi-masu-new-york) | Upper Manhattan | 13 | $68 | $5.23 |
-| [Kyuubi Omakase](https://www.yelp.com/biz/kyuubi-omakase-new-york) | East Village | 13 | $68 | $5.23 |
-| [Shinn East](https://www.theinfatuation.com/new-york/reviews/shinn-east) | East Village | 13 | $69 | $5.31 |
-| [Shinzo Omakase](https://resy.com/cities/new-york-ny/venues/shinzo-omakase) | Lower East Side | 13 | $69 | $5.31 |
-| [Kaizen Omakase](https://resy.com/cities/new-york-ny/venues/kaizen-omakase) | Queens | 12 | $65 | $5.42 |
-| [Shiki Omakase](https://www.theinfatuation.com/new-york/reviews/shiki-omakase) | SoHo | 12 | $65 | $5.42 |
-| [Kazumi Omakase](https://www.yelp.com/biz/kazumi-omakase-new-york) | Greenwich Village | 13 | $75 | $5.77 |
-| [Sushi by Bou†](https://www.sushibybou.com/menus/) | Multiple Manhattan locations | 12 | $70 | $5.83 |
-| [Thirteen Water](https://www.theinfatuation.com/new-york/reviews/thirteen-water) | East Village / Hell's Kitchen | 13 | $85 | $6.54 |
-| [Sushi Kai](https://www.yelp.com/biz/sushi-kai-new-york) | East Village / West Village | 13 | $85 | $6.54 |
-| [U Omakase](https://www.u-bk.com/) | Brooklyn | 13 | $89 | $6.85 |
-
-*Gratuity included.
-
-**[Mojo East](https://www.theinfatuation.com/new-york/reviews/mojo-east)** (85 Stanton St, Lower East Side) is the best seated value in this tier. Thirteen courses for $55 with gratuity included, meaning the all-in cost is $55. The menu goes through wagyu, uni, caviar, and sablefish in an hour, with a no-tipping policy built into the price. The founder also runs SourAji. Reservations through Resy or text 929-331-4539, since they fill quickly.
-
-**[Sendo†](https://www.sendo.nyc/menu)** has NoMad and Greenwich Village locations. Its current official menu lists Kyoto at $36 for 10 counted components, Tokyo at $47 for 12, and Hokkaido at $53 for 13. That works out to $3.60 to $4.08 per counted component. These are menu components, not necessarily formal chef-delivered courses.
-
-**[Sushi by Bou†](https://www.sushibybou.com/menus/)** currently lists its Signature menu at $70 for 12 courses. The $100 Bougie and $150 Bou Reserve menus each list 17 courses. The old $50 Signature price in the May snapshot is outdated. The [Infatuation's under-$100 guide](https://www.theinfatuation.com/new-york/guides/best-sushi-nyc-under-100) covers several of these Tier A spots in detail, and their coverage on Shiki Omakase and Shinn East is worth reading before booking.
-
----
-
-![Omakase nigiri lineup with white fish, salmon, and tuna](/images/omakase-tier-a.jpg)
-
-*Photo by Jack Maguire, October 2020*
-
-## Tier B: 14 to 17 Courses
-
-The standard dinner omakase tier. This is what many people picture when they think "omakase night out." Among seated menus, this tier includes the lowest listed price per course in the May snapshot.
-
-**Top values by price per course:**
-
-| Restaurant | Neighborhood | Courses or items | Price | $/course or item |
-|-----------|-------------|------------------|-------|------------------|
-| [Uka Omakase](https://ukaomakase.com/) | Upper East Side | 16 | $56 | $3.50 |
-| [Sushi W†](https://www.sushiwny.com/) | UWS, UES, East Village | 14 items | $53* | $3.79 |
-| [Koi Omakase](https://koi-omakase.goto-restaurants.com/) | Brooklyn | 14 | $68 | $4.86 |
-| [Miro Sushi](https://www.yelp.com/biz/miro-sushi-brooklyn) | Bay Ridge, Brooklyn | 15 | $75 | $5.00 |
-| [Omakase 33](https://www.yelp.com/biz/omakase-33-new-york) | Midtown | 17 | $88 | $5.18 |
-| [Sanyuu West](https://www.sanyuuwest.com/) | Chelsea | 15 | $78 | $5.20 |
-| [Oita](https://www.yelp.com/biz/oita-brooklyn) | Brooklyn | 15 | $85 | $5.67 |
-| [Genki Omakase](https://www.yelp.com/biz/genki-omakase-new-york) | Greenwich Village | 17 | $98 | $5.76 |
-| [Omakase by Korami](https://www.theinfatuation.com/new-york/reviews/omakase-by-korami) | Hell's Kitchen | 15 | $89 | $5.93 |
-| [SoZo†](https://www.sozo-nyc.com/menu) | Bowery (319 Bowery) | 15 | $89 | $5.93 |
-| [Takumi Omakase](https://www.theinfatuation.com/new-york/reviews/takumi-omakase) | Lower East Side | 15 | $89 | $5.93 |
-| [Zen Sushi Omakase](https://www.zensushiomakase.com/) | Lower Manhattan | 14 | $89 | $6.36 |
-| [Kaiyo Omakase](https://resy.com/cities/new-york-ny/venues/kaiyo-omakase) | Queens | 15 | $98 | $6.53 |
-| [Sushi on Me](https://www.yelp.com/biz/sushi-on-me-jackson-heights) | Jackson Heights / Brooklyn | 15 | $99 | $6.60 |
-| [Chemistry Room](https://www.yelp.com/biz/chemistry-room-new-york) | Midtown | 15 | $100 | $6.67 |
-| [Sushi Kaito](https://www.yelp.com/biz/sushi-kaito-new-york) | Upper Manhattan | 17 | $115 | $6.76 |
-
-*Gratuity included or no-tip policy.
-
-The May 2026 sources listed **[Uka Omakase](https://ukaomakase.com/)** at 238 E 60th Street at $56 for 16 courses, or $3.50 per course, and an 18-course VIP option at $98. Its current website confirms the address but does not publish those prices or course counts, so treat them as historical and check current booking details before making plans. **[SoZo†](https://www.sozo-nyc.com/menu)** currently lists a 15-course seasonal tasting menu for $89 at 319 Bowery, or $5.93 per course. [Food and Spot's review](https://www.foodandspot.com/articles/restaurants-and-bars/restaurants/uka-omakase-nyc) describes menu items reported at the time of its review.
-
-**[Tsumo†](https://www.tsumony.com/menu)** lists an 11-course lunch for $48 and a 13-course dinner for $58 at its Kips Bay and Upper West Side locations. The lunch works out to $4.36 per course, and dinner to $4.46.
-
-**[Sushi W†](https://www.sushiwny.com/)** lists a $38 daily lunch menu with 10 nigiri and 2 handrolls, or 12 counted items. Its regular Basic menu is $53 for 12 nigiri and 2 handrolls, and Premium is $68 for 15 nigiri and 2 handrolls. The menu says there is no tipping. Sushi W lists locations on the Upper West Side, Upper East Side, and in the East Village. These counts describe listed pieces, not formal courses.
-
-**[Sanyuu West](https://www.sanyuuwest.com/)** in Chelsea is the most-reviewed value play in this tier. Fifteen courses for $78 at a 16-seat U-shaped counter, with the full range of premium ingredients: uni, truffle, foie gras, caviar. The [Infatuation review](https://www.theinfatuation.com/new-york/reviews/sanyuu-west) rates it highly. About 70 minutes, dinner only.
-
-**[Miro Sushi](https://www.yelp.com/biz/miro-sushi-brooklyn)** at 533 86th Street in Bay Ridge is worth flagging as one of the least-known options in this tier. Fifteen courses for $75 at a family-owned counter in a neighborhood that doesn't get much food media attention. The [Sushi Legend](https://thesushilegend.com/omakase-under-100-nyc/) includes it in the 2026 list.
-
----
-
-![Otoro nigiri with truffle on a woven plate](/images/omakase-tier-b.jpg)
-
-*Photo by Jack Maguire, June 2023*
-
-## Tier C: 18 to 20 Courses
-
-The extended omakase. Ninety minutes or more, ingredient-heavy, usually where the premium fish (bluefin otoro, Hokkaido sea urchin, A5 wagyu) shows up in volume rather than as single token bites.
-
-This tier is smaller than the lower two. Around 30 active restaurants in NYC offer a genuine 18-to-20-course format. The sub-$10 per course options here are uncommon; finding them requires going off-Manhattan.
-
-**Top values by price per course:**
-
-| Restaurant | Neighborhood | Courses | Price | $/Course |
-|-----------|-------------|---------|-------|----------|
-| [Uka Omakase](https://ukaomakase.com/) (VIP counter) | Upper East Side | 18 | $98 | $5.44 |
-| [Yamashiro†](https://www.opentable.com/r/yamashiro-brooklyn) | Clinton Hill, Brooklyn | 19 | $108 | $5.68 |
-| [Sushi Koya](https://www.instagram.com/sushi_koya/) | Upper West Side | 18 | $115 | $6.39 |
-| [Kaiyo Omakase](https://resy.com/cities/new-york-ny/venues/kaiyo-omakase) | Queens | 18 | $118 | $6.56 |
-| [Moko](https://www.yelp.com/biz/moko-omakase-new-york) | East Village | 18 | $120 | $6.67 |
-| [Ishi Omakase](https://www.yelp.com/biz/ishi-omakase-brooklyn) | Brooklyn | 18 | $125 | $6.94 |
-| [Netashari](https://www.yelp.com/biz/netashari-brooklyn) | Brooklyn | 18 | $125 | $6.94 |
-| [Hatsuhana](https://www.hatsuhana.com/) | Midtown | 18 | $130 | $7.22 |
-| [Masaaki](https://resy.com/cities/new-york-ny/venues/masaaki) | Queens | 18 | $138 | $7.67 |
-| [Mido Omakase](https://www.yelp.com/biz/mido-omakase-brooklyn) | Brooklyn | 19 | $150 | $7.89 |
-| [Omakase Shihou](https://www.yelp.com/biz/omakase-shihou-new-york) | Upper Manhattan | 19 | $155 | $8.16 |
-| [Sushi Makoto](https://www.yelp.com/biz/sushi-makoto-new-york) | Lower Manhattan | 18 | $150 | $8.33 |
-| [Sushi Amane](https://www.sushiamane.com/) | Midtown East | 18 | $250 | $13.89 |
-| [ITO](https://www.itonyc.com/) | Tribeca | 20 | $295 | $14.75 |
-| [Yoshino](https://www.yoshinonyc.com/) | NoHo | 20 | $500 | $25.00 |
-
-**[Yamashiro†](https://www.opentable.com/r/yamashiro-brooklyn)** at 466 Myrtle Avenue in Clinton Hill is a strong value in this tier. Its current booking listing shows 19 courses for $108, or $5.68 per course. Menu details and availability can change, so confirm them when booking.
-
-**[Uka Omakase's](https://ukaomakase.com/) VIP counter** at $98 for 18 courses ($5.44 per course) is the best price-per-course in this tier, but it's the same restaurant as the Tier B recommendation. For a different venue, Yamashiro is the pick.
-
-**[Sushi Koya](https://www.instagram.com/sushi_koya/)** at 163 W 71st Street on the Upper West Side runs 18 courses for $115 with a BYOB policy, which changes the math meaningfully if you drink. [The Sushi Legend review](https://thesushilegend.com/nyc-omakase-list-2026/) has it in the 2026 list at $115 for the 18-course format.
-
-A note on this tier: [Shiso](https://www.yelp.com/biz/shiso-new-york) (214 E 9th Street) was on the 2025 list at $85 for 18 courses, which would have been the best value in this tier by a significant margin. It's confirmed closed as of May 2026.
-
----
+| Restaurant | Where | Menu | Quality | Market rate | Vs market |
+|---|---|---|---|---|---|
+| Atto Sushi | 875 3rd Ave Lower Level | $85, 13 courses | 68 | $174 | +105% |
+| Sushi Katsuei | 210 7th Ave | $80, 16 courses | 61 | $137 | +71% |
+| Mido Omakase Room (Williamsburg) | 221 S 1st St | $100, 15 courses | 67 | $165 | +65% |
+| Zen Sushi Omakase | 235 Eldridge St | $89, 14 courses | 60 | $133 | +49% |
+| Kinjo | 11 Adams St | $95, 11 courses | 65 | $141 | +48% |
+| Sushi Aozora | 15 E 15th St | $95, 15 courses | 61 | $135 | +42% |
+| Sushi Beauu | Empire State Building | $100, 18 courses | 62 | $142 | +42% |
+| One Bite Omakase | 411b Amsterdam Ave | $89, 14 courses | 58 | $116 | +30% |
+| Omakase Room by Maaser | 221 S 1st St | $100, 12 courses | 61 | $123 | +23% |
+| Sushi Kaito | 244 W 72nd St | $115, 15 courses | 65 | $140 | +22% |
+| Iki Sekai Omakase | next to BB bagels | $95, 14 courses | 58 | $113 | +19% |
+| Sushi Kai | several locations | $80, 15 courses | 49 | $94 | +18% |
+| Sushi Ann | 38 E 51st St | $90, 10 courses | 54 | $105 | +17% |
+| U Omakase | BYOB (No Corkage Fee) | $109, 12 courses | 62 | $128 | +17% |
+| Kawa Omakase | 37 E 1st St | $88, 14 courses | 53 | $101 | +15% |
+| Sushi Yasuda | 204 E 43rd St | $130, 12 courses | 67 | $148 | +14% |
+| Luya Omakase | 219 5th Ave | $89, 15 courses | 53 | $101 | +13% |
+| Omakase by Korami | 400 W 50th St | $89, 15 courses | 52 | $99 | +11% |
+| Mido Omakase (West Village) | 221 S 1st St | $100, 15 courses | 57 | $111 | +11% |
+| Sushi Makoto | 208 W 14th St | $120, 15 courses | 60 | $131 | +9% |
+| Taikun Sushi | 79 Delancey St | $85, 13 courses | 48 | $92 | +8% |
+| Omakase 33 | 157 E 33rd St | $88, 16 courses | 47 | $94 | +7% |
+| Sushi Saikou | 301 Elizabeth St | $120, 17 courses | 59 | $128 | +7% |
+| Sanyuu West | 228 W 18th St | $87, 15 courses | 46 | $93 | +7% |
+| Nozomi NYC | 130 Grand St CU2 | $108, 12 courses | 56 | $115 | +6% |
+| Kaki | 129 Rivington St C | $85, 15 courses | 45 | $90 | +6% |
+| Sushi Lin | several locations | $85, 13 courses | 45 | $87 | +2% |
+| Kakurega Sushi | 133-44 37th Ave | $98, 14 courses | 52 | $100 | +2% |
+| Maki Kosaka | 55 W 19th St | $80 | 40 | $81 | +1% |
+| Idashi Omakase | ALCOHOL & BYOB | $99, 16 courses | 50 | $100 | +1% |
+| Shh Omakase | 113 Division St | $98, 14 courses | 52 | $99 | +1% |
+| Kinzan Omakase | 259 6th Ave | $85, 15 courses | 44 | $85 | +0% |
+| Tatsuda Omakase | 354 W 44th St #6 | $90, 15 courses | 45 | $90 | +0% |
+| Sushi Jin | 316 E 84th St | $145, 15 courses | 66 | $142 | -2% |
+| Sushi Ryusei | 216 E 39th St | $95, 10 courses | 48 | $92 | -3% |
+| Sushi YOLO | 348 W 57th St | $109, 16 courses | 52 | $105 | -4% |
+| Miro Sushi | 533 86th St | $85, 15 courses | 39 | $82 | -4% |
+| Sushi Teru | 615 1/2 Hudson St | $130, 13 courses | 61 | $123 | -5% |
+| Sushi Koya | 163 W 71st St | $115, 18 courses | 52 | $107 | -7% |
+| Sushiichi | 640 10th Ave | $90, 12 courses | 42 | $84 | -7% |
+| Sushi Kaze | 125 Meserole St | $88, 15 courses | 39 | $82 | -7% |
+| Sekai Omakase | 96 W Houston St | $128, 16 courses | 59 | $117 | -9% |
+| En Omakase | 39-32 Bell Blvd | $100, 15 courses | 48 | $91 | -9% |
+| Sushi Genkai | 445 E 78th St | $98, 15 courses | 44 | $89 | -9% |
+| Sushi of Gari | several locations | $100, 10 courses | 47 | $90 | -10% |
+| Sushi Ouji | 196 Prince St | $129, 14 courses | 58 | $116 | -10% |
+| Ishi Omakase | 70 5th Ave | $105, 18 courses | 49 | $94 | -10% |
+| Zama Omakase | 346 W 52nd St | $108, 15 courses | 48 | $97 | -10% |
+| Kaiyo Omakase | 47-38 Vernon Blvd | $98, 15 courses | 44 | $88 | -10% |
+| Thirteen Water | several locations | $98, 13 courses | 45 | $87 | -11% |
+| Kiori Sushi | 529 3rd Ave | $115, 15 courses | 53 | $102 | -11% |
+| SoZo | 319 Bowery | $89, 15 courses | 36 | $78 | -12% |
+| Yamashiro | 466 Myrtle Ave | $88, 16 courses | 30 | $75 | -15% |
+| Sushi On Me | several locations | $99, 15 courses | 40 | $83 | -16% |
+| AKIMORI | 557 Kings Hwy | $90, 10 courses | 33 | $76 | -16% |
+| Tanoshi | 1372 York Ave | $125, 10 courses | 56 | $100 | -20% |
+| Ki Omakase | 552 LaGuardia Pl Store 4 | $148, 17 courses | 59 | $118 | -20% |
+| Koete Omakase | 1695 Broadway | $118, 15 courses | 50 | $94 | -20% |
+| Sushi Mikasa | 1188 Gravesend Neck Rd | $100 | 24 | $73 | -27% |
+| Sushi Sasabune | 401 E 73rd St | $145, 17 courses | 51 | $104 | -28% |
+| Omi Omakase | 133-42 39th Ave Ste 210 | $109, 16 courses | 38 | $79 | -28% |
+| Domo omakase | 109 E 29th St | $119, 13 courses | 43 | $84 | -29% |
+| Edoya Sushi | Edoya Sushi | $137, 16 courses | 51 | $97 | -29% |
+| Sushi Blossoms | 334 8th Ave | $128, 15 courses | 43 | $87 | -32% |
+| Mori | 144 Sullivan St | $125, 16 courses | 43 | $85 | -32% |
+| Omakase Sushi by No Name | 552 LaGuardia Pl Store 4 | $128, 17 courses | 43 | $87 | -32% |
+| KOMA Sushi | 1618 Avenue M | $125, 18 courses | 37 | $80 | -36% |
+| Shinpi Omakase | 121 Madison Ave #3 | $139, 15 courses | 42 | $80 | -42% |
 
 ![Omakase counter with the chef preparing fish, bonsai tree visible on the shelf behind](/images/omakase-tier-c.jpg)
 
 *Photo by Jack Maguire, June 2023*
 
-## Tier D: 21+ Courses
+### $150 to $299 (26 counters)
 
-Six restaurants appear in this table. This is destination dining, not value dining.
-
-**[Sushi Nakazawa](https://www.sushinakazawa.com/new-york/omakase-and-menu/omakase)** at 23 Commerce Street in the West Village is the only sub-$10-per-course option in this tier: 21 courses for $190, or $9.05 per course. Michelin-rated. That gap between Nakazawa and the next entry in the table is the most important number in Tier D.
-
-| Restaurant | Neighborhood | Courses | Price | $/Course |
-|-----------|-------------|---------|-------|----------|
-| [Sushi Nakazawa](https://www.sushinakazawa.com/new-york/) | West Village | 21 | $190 | $9.05 |
-| [Office of Mr. Moto](https://www.yelp.com/biz/office-of-mr-moto-new-york) | Lower Manhattan | 21 | $215-225 | $10.24-10.71 |
-| [Joji](https://www.jojinyc.com/) | Midtown (One Vanderbilt) | 21 | $410 | $19.52 |
-| [Noz 17](https://www.noz17.com/) | Midtown | 23 | $465 | $20.22 |
-| [ICCA](https://www.yelp.com/biz/icca-new-york) | Lower Manhattan | 21 | $495 | $23.57 |
-| [Masa](https://www.masanyc.com/) | Columbus Circle | 22 | $950* | $43.18 |
-
-*Gratuity included.
-
-Everything above $225 in this tier is a different category of proposition. If you're optimizing for value at 21+ courses, [Sushi Nakazawa](https://www.sushinakazawa.com/) is the only answer.
-
----
+| Restaurant | Where | Menu | Quality | Market rate | Vs market |
+|---|---|---|---|---|---|
+| Shota Omakase | 50 S 3rd St | $225, 18 courses | 92 | $529 | +135% |
+| Noz 17 | 458 W 17th St | $195, 20 courses | 87 | $406 | +108% |
+| Sushi Nakazawa | 23 Commerce St | $190, 20 courses | 82 | $268 | +41% |
+| Sushi Amane | 245 E 44th St | $200, 16 courses | 79 | $185 | -7% |
+| Omakase Room by Shin | 221 S 1st St | $175, 14 courses | 70 | $163 | -7% |
+| Kosaka | 55 W 19th St | $295, 19 courses | 78 | $260 | -12% |
+| Bar Miller | 620-622 E 6th St | $250, 15 courses | 77 | $216 | -14% |
+| Omakase Sushi Dairo | 552 LaGuardia Pl Store 4 | $160, 17 courses | 60 | $132 | -18% |
+| Koju | 252 Schermerhorn St | $165, 14 courses | 62 | $129 | -22% |
+| Omakase Room by Mitsu | 221 S 1st St | $220, 14 courses | 67 | $165 | -25% |
+| Sushi Yukimi | 247A Elizabeth St | $189, 17 courses | 62 | $142 | -25% |
+| The Office of Mr. Moto | 120A St Marks Pl | $195, 21 courses | 66 | $146 | -25% |
+| Kizuna | 341 E 76th St | $150, 12 courses | 56 | $109 | -27% |
+| Sushi Oku | 22 Orchard St | $165, 17 courses | 56 | $110 | -33% |
+| Chikara | 150 W 70th St | $185, 15 courses | 60 | $120 | -35% |
+| Sushi Ikumi | 135 Sullivan St | $235, 16 courses | 66 | $147 | -37% |
+| Kanoyama | 175 2nd Ave | $195 | 57 | $121 | -38% |
+| Sushi Ishikawa | 419 E 74th St | $175, 17 courses | 53 | $107 | -39% |
+| Mitsuru | 149 W 4th St | $175, 15 courses | 55 | $107 | -39% |
+| Sushi Seki | several locations | $150 | 44 | $82 | -45% |
+| ITO | 244 W 72nd St | $285, 18 courses | 67 | $150 | -47% |
+| Sushi Mumi | 130 St Marks Pl | $250, 18 courses | 60 | $133 | -47% |
+| Kiwami | 141 Bridge Park Dr | $238, 18 courses | 54 | $112 | -53% |
+| Tsubame | 11 Park Pl | $225, 18 courses | 54 | $105 | -53% |
+| Tamayura | 4 E 43rd St | $245, 15 courses | 48 | $92 | -62% |
+| Tsushima | 210 E 44th St | $200, 16 courses | 29 | $73 | -64% |
 
 ![Two pieces of uni nigiri on a white background, close-up](/images/omakase-tier-d.jpg)
 
 *Photo by Jack Maguire, June 2017*
 
-## The Single Best Value in NYC
+### $300 and up (13 counters)
 
-For a current listed lunch value, **[Sushi W](https://www.sushiwny.com/)** is $38 for 12 counted items, or $3.17 per item. Among the May 2026 seated-dinner listings, **[Uka Omakase](https://ukaomakase.com/)** was lowest at $56 for 16 courses, or $3.50 per course. Uka's figures remain historical because its website does not publish current prices or course counts.
+| Restaurant | Where | Menu | Quality | Market rate | Vs market |
+|---|---|---|---|---|---|
+| Sushi Noz | 181 E 78th St | $495, 20 courses | 93 | $583 | +18% |
+| Noda | 37 W 20th St | $315, 20 courses | 89 | $369 | +17% |
+| Icca | 20 Warren St | $400, 20 courses | 87 | $417 | +4% |
+| Yoshino | 342 Bowery | $500, 20 courses | 91 | $510 | +2% |
+| Joji | 1 Vanderbilt Ave | $410, 20 courses | 85 | $375 | -9% |
+| Nakaji | 48 Bowery | $365, 14 courses | 82 | $318 | -13% |
+| The Studio at Clemente Bar | 11 Madison Ave | $325, 13 courses | 82 | $269 | -17% |
+| Sushi Sho | 3 E 41st St | $450, 22 courses | 94 | $345 | -23% |
+| Sushi Yoshitake | 2 Havemeyer St | $550, 18 courses | 87 | $331 | -40% |
+| Kumiko Room | 135 W 42nd St | $325, 18 courses | 69 | $159 | -51% |
+| Masa | The Shops at | $750, 20 courses | 84 | $351 | -53% |
+| Kurumazushi | 7 E 47th St 2nd Floor | $300 | 64 | $136 | -55% |
+| Yugin | 767 5th Ave 37th Floor | $475, 20 courses | 80 | $197 | -59% |
 
-The source list and ranked sample are below.
+## Notes and limits
 
----
+| Note | Detail |
+|---|---|
+| Source quality | Ask Maps summarizes Google reviews and listings, and it can be wrong. Prices change often. Check the booking page before you go. |
+| Noz 17 | The Michelin Guide reported in July 2025 that its omakase dropped from $465 to $195. Ask Maps still listed $435 for the main counter, so confirm which menu you are booking. |
+| Shota Omakase | Tock listed the 18-course Premium menu at $225, with other listings as high as $275. |
+| Top of the scale | Most $300 counters max out the ingredient score, so the score separates them mainly on technique and execution. |
+| Bar Miller | Uses North American fish on purpose, which the ingredient score undercounts. |
+| Closed since the last version | Moko (temporarily), Shion 69 Leonard Street, Netashari, Juku, Sushi Inoue, Gaijin and Sushi Daizen. |
 
-## A Note on Timing
-
-The [Sushi Legend's 2026 list](https://thesushilegend.com/nyc-omakase-list-2026/) was published in January 2026. Prices and course counts change. The Sendo, Sushi by Bou, Sushi W, Tsumo, and SoZo entries were checked against official menus on October 2, 2026. Yamashiro's $108, 19-course listing was checked on OpenTable the same day. All other prices and counts remain the May 2026 snapshot and have not been rechecked for this update. The dagger (†) marks a menu or booking listing checked October 2. The source dataset describes counts as approximate and says they can change nightly. Check restaurant websites or booking pages for current prices and menus.
-
-If a restaurant from this list has raised prices or closed by the time you read this, that's how this works. The methodology stays the same even when the data ages out.
-
----
-
-## Sources
-
-- [The Sushi Legend: 2026 NYC Omakase List](https://thesushilegend.com/nyc-omakase-list-2026/): primary data source, ~150 restaurants, course counts and prices
-- [The Sushi Legend: 2025 NYC Omakase List](https://thesushilegend.com/nyc-omakase-list-2025/): prior year comparison, confirming restaurant continuity
-- [The Infatuation: Best Sushi Omakase Under $100 in NYC](https://www.theinfatuation.com/new-york/guides/best-sushi-nyc-under-100): 16-restaurant editorial guide, cross-reference for Tier A and B
-- [The Infatuation: Sanyuu West Review](https://www.theinfatuation.com/new-york/reviews/sanyuu-west): price and format verification
-- [The Infatuation: Omakase by Korami Review](https://www.theinfatuation.com/new-york/reviews/omakase-by-korami): price and format verification
-- [The Infatuation: Takumi Omakase Review](https://www.theinfatuation.com/new-york/reviews/takumi-omakase): price and format verification
-- [The Infatuation: Shiki Omakase Review](https://www.theinfatuation.com/new-york/reviews/shiki-omakase): price and format verification
-- [The Infatuation: Mojo East Review](https://www.theinfatuation.com/new-york/reviews/mojo-east): price and format verification
-- [Food and Spot: Uka Omakase](https://www.foodandspot.com/articles/restaurants-and-bars/restaurants/uka-omakase-nyc): historical $56/16-course pricing and menu details
-- [Food and Spot: Mojo East](https://www.foodandspot.com/articles/restaurants-and-bars/restaurants/mojo-east-affordable-usd55-omakase-in-nyc-13-course-sushi-with-no-tip): $55/13-course pricing verification
-- [The Sushi Legend: Under-$100 Omakase NYC (2026)](https://thesushilegend.com/omakase-under-100-nyc/): curated budget guide, supplemental cross-reference
-- [The Sushi Legend: Under-$200 Omakase NYC (2026)](https://thesushilegend.com/omakase-under-200-in-nyc-2026/): Tier B/C mid-range cross-reference
-- [Yamashiro Brooklyn (OpenTable)](https://www.opentable.com/r/yamashiro-brooklyn): current $108, 19-course booking listing checked October 2, 2026
-- [Sendo official menu](https://www.sendo.nyc/menu): current prices and listed menu components checked October 2, 2026
-- [Sushi by Bou official menus](https://www.sushibybou.com/menus/): current Signature, Bougie, and Reserve prices and course counts checked October 2, 2026
-- [Sushi W official site](https://www.sushiwny.com/): current lunch and regular menu prices, piece counts, locations, and no-tip policy checked October 2, 2026
-- [Tsumo official menu](https://www.tsumony.com/menu): current lunch and dinner prices, course counts, and locations checked October 2, 2026
-- [SoZo official menu](https://www.sozo-nyc.com/menu): current 15-course $89 menu checked October 2, 2026
-- [Shiso NYC (Yelp, Closed)](https://www.yelp.com/biz/shiso-new-york): closure confirmed May 2026
+Sources: Google Maps listings and reviews via Ask Maps, December 20, 2026. [Michelin Guide: Shota Omakase](https://guide.michelin.com/us/en/new-york-state/brooklyn/restaurant/shota-omakase). [Michelin Guide: The Best Affordable Sushi in New York City](https://guide.michelin.com/en/article/dining-out/the-best-affordable-sushi-in-new-york-city). [Shota Omakase on Tock](https://www.exploretock.com/shota-omakase-brooklyn/help/).
