@@ -115,11 +115,6 @@
       "permanent": true
     },
     {
-      "source": "/causal-inference-with-AI-for-beginners/",
-      "destination": "/causal-inference-with-ai-for-beginners/",
-      "permanent": true
-    },
-    {
       "source": "/2026/02/26/nyc-tofu-shops/",
       "destination": "/blog/nyc-tofu-shops/",
       "permanent": true

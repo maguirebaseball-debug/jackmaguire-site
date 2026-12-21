@@ -86,23 +86,6 @@ const roles = [
 	},
 ];
 
-const writing = [
-	{
-		href: '/blog/what-is-changing-in-marketing-departments-in-2026/',
-		title: 'Most marketing departments are optimizing the wrong thing',
-		copy: 'Why performance teams should move closer to Finance, sales, customer quality, and real business decisions.',
-	},
-	{
-		href: '/meta-ads-2026/',
-		title: 'How Meta Ads actually work in 2026',
-		copy: 'A practical account audit of creative diversity, budget liquidity, signal quality, and the new retrieval system.',
-	},
-	{
-		href: '/causal-inference-with-ai-for-beginners/',
-		title: 'Causal inference with AI for beginners',
-		copy: 'How to turn a messy lead funnel into better questions, cleaner measurement, and experiments a business can act on.',
-	},
-];
 ---
 
 <!doctype html>
@@ -293,29 +276,9 @@ const writing = [
 				</div>
 			</section>
 
-			<section class="writing-section ruled-section" aria-labelledby="writing-title">
-				<div class="section-label">
-					<span>05</span>
-					<p>Selected thinking</p>
-				</div>
-				<div class="section-content">
-					<h2 id="writing-title">How I think about the work</h2>
-					<div class="writing-grid">
-						{writing.map((item, index) => (
-							<a href={item.href} class="writing-card">
-								<span>0{index + 1}</span>
-								<h3>{item.title}</h3>
-								<p>{item.copy}</p>
-								<b>Read the piece →</b>
-							</a>
-						))}
-					</div>
-				</div>
-			</section>
-
 			<section class="human-note ruled-section" aria-labelledby="human-title">
 				<div class="section-label">
-					<span>06</span>
+					<span>05</span>
 					<p>The person</p>
 				</div>
 				<div class="section-content human-grid">

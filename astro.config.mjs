@@ -32,7 +32,6 @@ export default defineConfig({
 				        'https://jackmaguire.org/x/peak/',
 				        'https://jackmaguire.org/x/looksmax/',
 				        'https://jackmaguire.org/maxxing/',
-				        'https://jackmaguire.org/cmo/thank-you/',
 				        'https://jackmaguire.org/meet/thank-you/',
 				        'https://jackmaguire.org/meet/thank-you-match/',
 				        'https://jackmaguire.org/evanjuly17/',
