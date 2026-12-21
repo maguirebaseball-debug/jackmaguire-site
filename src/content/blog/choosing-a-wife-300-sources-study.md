@@ -5,7 +5,7 @@ pubDate: 2026-09-20
 tags: ["essays", "psychology"]
 ---
 
-![Executive dashboard summarizing 300 independent sources across overlooked factors, biggest regrets, overvalued traits, appreciated virtues, annoying habits, and premarital realities](/images/marriage/0_choosing_a_wife_master_dashboard.png)
+![Executive dashboard summarizing 300 independent sources across overlooked factors, biggest regrets, overvalued traits, appreciated virtues, annoying habits, and premarital realities](/images/marriage/0_choosing_a_wife_master_dashboard.webp)
 
 Modern dating advice and popular romantic culture instruct men to select a life partner based on a toxic cocktail of romantic euphoria, aesthetic perfection, and superficial lifestyle congruence. Algorithmically engineered dating apps reinforce this myopia by optimizing for glamorous photos, shared Spotify tastes, and pedigree signaling. For long-term marital flourishing, that selection methodology virtually guarantees failure.
 
@@ -39,7 +39,7 @@ Across all 300 sources, consensus clusters tightly around character stability, e
 
 ## 1. The Most Overlooked Factors: Conflict Repair and Emotional Regulation
 
-![Histogram of 50 independent sources evaluating the most overlooked factors in choosing a wife](/images/marriage/1_overlooked_factors_histogram.png)
+![Histogram of 50 independent sources evaluating the most overlooked factors in choosing a wife](/images/marriage/1_overlooked_factors_histogram.webp)
 
 ### The Statistics
 
@@ -69,7 +69,7 @@ Conversely, marrying a partner with high baseline neuroticism and slow conflict 
 
 ## 2. The Biggest Regrets: Dismissing Red Flags and Rushing Societal Timelines
 
-![Histogram of 50 independent sources evaluating the biggest regrets in spousal selection](/images/marriage/2_biggest_regrets_histogram.png)
+![Histogram of 50 independent sources evaluating the biggest regrets in spousal selection](/images/marriage/2_biggest_regrets_histogram.webp)
 
 ### The Statistics
 
@@ -99,7 +99,7 @@ Furthermore, societal panic—reaching age 30 or 35, watching friends marry, or 
 
 ## 3. What People Felt They Most Overvalued: The Mirage of Glamour, Hobbies, and Spark
 
-![Histogram of 50 independent sources evaluating what people felt they most overvalued during dating](/images/marriage/3_overvalued_factors_histogram.png)
+![Histogram of 50 independent sources evaluating what people felt they most overvalued during dating](/images/marriage/3_overvalued_factors_histogram.webp)
 
 ### The Statistics
 
@@ -130,7 +130,7 @@ Finally, **Intense 'Chemistry' & Romantic Rollercoaster Thrills** (20.0%) is fre
 
 ## 4. What Husbands Most Appreciate: Peace, Steadfast Loyalty, and Respect
 
-![Histogram of 50 independent sources evaluating what husbands most appreciate about their wives](/images/marriage/4_most_appreciated_histogram.png)
+![Histogram of 50 independent sources evaluating what husbands most appreciate about their wives](/images/marriage/4_most_appreciated_histogram.webp)
 
 ### The Statistics
 
@@ -161,7 +161,7 @@ Finally, **Genuine Respect, Admiration & Affirmation** (18.0%) acts as emotional
 
 ## 5. The Most Annoying Habits: Mind-Reading and Domestic Gatekeeping
 
-![Histogram of 50 independent sources evaluating the most annoying habits reported about wives](/images/marriage/5_most_annoying_histogram.png)
+![Histogram of 50 independent sources evaluating the most annoying habits reported about wives](/images/marriage/5_most_annoying_histogram.webp)
 
 ### The Statistics
 
@@ -192,7 +192,7 @@ Additional irritants include **Chronic Indecision & Logistics Abdication** (18.0
 
 ## 6. What Men Wish They Knew Before Marriage: Love as a Practice and the Reality of Parenthood
 
-![Histogram of 50 independent sources evaluating what men wish they knew before marriage](/images/marriage/6_wished_they_knew_histogram.png)
+![Histogram of 50 independent sources evaluating what men wish they knew before marriage](/images/marriage/6_wished_they_knew_histogram.webp)
 
 ### The Statistics
 
