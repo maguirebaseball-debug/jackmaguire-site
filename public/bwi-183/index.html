@@ -9,28 +9,30 @@
   <title>BWI Rail Station · Train 183</title>
   <meta name="description" content="Dec 21 • Northeast Regional 183. Pickup at the main entrance, 7 Amtrak Way.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101112'/%3E%3Crect x='7' y='4' width='18' height='20' rx='5' fill='%23ffc14e'/%3E%3Cpath stroke='%23101112' stroke-width='7' d='M10 13h12'/%3E%3Cpath stroke='%23ffc14e' stroke-width='2' d='M12 22l-5 6m13-6 5 6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@700&amp;display=swap">
   <style>
 *{box-sizing:border-box}
-:root{--paper:#101112;--bright:#f4f5f6;--mid:#b4b7bb;--line:#343638;--amber:#ffc151;color-scheme:dark}
-body{margin:0;background:var(--paper);color:var(--bright);font:1rem/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+:root{--paper:#101112;--bright:#f4f5f6;--mid:#b4b7bb;--line:#343638;--amber:#ffc151;--body:"Barlow",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--display:"Barlow Condensed","Arial Narrow",var(--body);color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--bright);font:400 1rem/1.35 var(--body);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 body,main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-main{--gap:clamp(21px,3.8svh,36px);width:min(100%,490px);min-height:min(100svh,810px);align-self:center;padding:calc(22px + env(safe-area-inset-top)) clamp(21px,6.3vw,32px) calc(22px + env(safe-area-inset-bottom));}
+main{--gap:clamp(20px,3.5svh,34px);width:min(100%,490px);min-height:min(100svh,810px);align-self:center;padding:calc(22px + env(safe-area-inset-top)) clamp(21px,6.3vw,32px) calc(22px + env(safe-area-inset-bottom));}
 [hidden]{display:none!important}
 p,h1{margin:0}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 a:focus-visible,.adjust:focus-within{outline:2px solid white;outline-offset:3px}
 .icon{flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
-.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;text-transform:uppercase;font-size:.875rem;letter-spacing:.05em}
+.mono{font-family:var(--body);text-transform:uppercase;font-size:.875rem;letter-spacing:.05em}
 .service,.status,.scale,.plan,.directions,.maps,.maps a,.adjust{display:flex;align-items:center}
-.service{gap:.55rem;font-size:1.05rem;font-weight:550;letter-spacing:-.025em}
+.service{gap:.55rem;font-size:1.05rem;font-weight:500;letter-spacing:-.02em}
 .service svg{color:var(--amber)}
 .service time{margin-left:auto;color:var(--mid);font-weight:500}
 .service b{font-weight:700}
-.display{margin:var(--gap) 0 10px;position:relative}
-#arrival{display:block;font-size:clamp(3rem,17vw,5rem);color:var(--amber);line-height:1.1}
-#arrival.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-#clock{display:block;width:100%;height:auto;overflow:visible;color:var(--amber)}
-.lit{fill:currentColor;filter:drop-shadow(0 0 .28px #ffb12e55)}
+.display{container-type:inline-size;margin:calc(var(--gap) * .52) 0 3px}
+#arrival{display:flex;align-items:baseline;width:max-content;white-space:nowrap;font:700 27vw/1.02 var(--display);font-size:min(39cqi,18svh,10.5rem);letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--amber)}
+#arrival small{font:inherit;font-size:.36em;letter-spacing:-.029em;margin-left:.29em}
+#arrival.canceled{font-size:clamp(2rem,20cqi,5rem)}
 .status,.plan,.scale{justify-content:space-between}
 .status{font-size:.94rem;letter-spacing:-.016em;gap:3px;min-height:44px}
 .status>div{font-weight:500}
@@ -52,19 +54,19 @@ a:focus-visible,.adjust:focus-within{outline:2px solid white;outline-offset:3px}
 .scale{margin-top:12px;color:var(--mid);font-weight:500}
 #remaining{color:var(--bright);letter-spacing:.015em;text-transform:none}
 .plan{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:calc(var(--gap) * .8) 0;gap:6px}
-#leaveLabel{font-size:1.125rem;font-weight:550;letter-spacing:-.025em}
+#leaveLabel{font-size:1.125rem;font-weight:600;letter-spacing:-.025em}
 .adjust{display:inline-flex;gap:7px;position:relative;font-size:.91rem;color:var(--mid);min-height:44px;margin:-7px 0 -12px;cursor:pointer}
 .adjust select{position:absolute;inset:0;width:100%;height:100%;font-size:1rem;opacity:0;cursor:pointer}
-#leave{white-space:nowrap;font-size:clamp(1.65rem,8.5vw,2.5rem);font-weight:550;letter-spacing:-.05em;line-height:1.1}
+#leave{white-space:nowrap;font:700 clamp(1.875rem,9.1vw,2.75rem)/1.1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
 #leave small{font-size:.5em;letter-spacing:-.02em}
 .pickup{margin-top:var(--gap)}
-h1{font-size:clamp(1.65rem,7.3vw,2.2rem);line-height:1.15;font-weight:620;letter-spacing:-.04em}
+h1{font:700 clamp(1.875rem,8.55vw,2.5rem)/1.15 var(--display);letter-spacing:-.015em}
 .address{color:#d0d2d4;letter-spacing:-.012em;margin-top:5px;text-wrap:pretty}
 .directions{margin-top:calc(var(--gap) * .72);gap:12px;font-size:1rem;line-height:1.45;color:#d0d2d4;letter-spacing:-.015em}
 .directions .icon{color:var(--amber)}
 .directions b{color:var(--bright);font-weight:650}
 .maps{gap:10px;margin-top:var(--gap)}
-.maps a{justify-content:center;gap:8px;min-height:57px;flex:1;background:#26282a;border:1px solid #3c3e40;font-weight:600;letter-spacing:-.02em;border-radius:14px;transition:background .15s,transform .15s;padding:12px 4px;text-align:center}
+.maps a{justify-content:center;gap:8px;min-height:57px;flex:1 1 0;min-width:0;overflow-wrap:anywhere;background:#26282a;border:1px solid #3c3e40;font-weight:600;letter-spacing:-.02em;border-radius:14px;transition:background .15s,transform .15s;padding:12px 4px;text-align:center}
 .maps a:first-child{background:var(--amber);color:#15120e;border-color:var(--amber)}
 .maps a:active{transform:scale(.97)}
 @media (hover:hover){.maps a:hover{filter:brightness(1.13)}}
@@ -82,7 +84,7 @@ h1{font-size:clamp(1.65rem,7.3vw,2.2rem);line-height:1.15;font-weight:620;letter
   .maps .icon{display:none}
   .directions .icon{display:none}
   .service time{font-size:.775rem}
-  #leave{font-size:1.5rem}
+  #leave{font-size:1.78rem}
 }
 @media(max-height:710px){
   main{--gap:19px;padding-block:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-bottom))}
@@ -92,7 +94,7 @@ h1{font-size:clamp(1.65rem,7.3vw,2.2rem);line-height:1.15;font-weight:620;letter
 }
 @media(max-height:600px){
   main{--gap:14px}
-  #clock{max-height:76px}
+  #arrival:not(.canceled){font-size:min(37cqi,16.5svh)}
   .directions{margin-top:10px}
   .maps a{min-height:48px}
 }
@@ -101,9 +103,11 @@ h1{font-size:clamp(1.65rem,7.3vw,2.2rem);line-height:1.15;font-weight:620;letter
   #covered{transition:width 1s ease-out}
 }
 @media(min-width:700px) and (max-height:670px) and (orientation:landscape){
-  main{display:grid;width:min(100%,960px);grid-template-columns:1fr 1fr;align-content:center;gap:0 36px;padding:18px 26px}
+  main{display:grid;width:min(100%,960px);grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:0 28px;padding:14px max(22px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+  #arrival:not(.canceled){font-size:min(38cqi,26svh)}
   main>section:first-child{grid-row:1/3;align-self:center}
   .plan{border-top:0;padding-top:0}
+  .pickup,.maps{margin-top:14px}
   .maps .icon{display:none}
   #leave{font-size:1.8rem}
   .directions{gap:8px}
@@ -122,8 +126,7 @@ h1{font-size:clamp(1.65rem,7.3vw,2.2rem);line-height:1.15;font-weight:620;letter
     </div>
     <div aria-live="polite" aria-atomic="true">
       <div class="display">
-        <time id="arrival" datetime="2026-12-21T10:32:00-05:00">10:32 AM</time>
-        <svg id="clock" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" hidden></svg>
+        <time id="arrival" datetime="2026-12-21T10:32:00-05:00"><span id="digits">10:32</span> <small id="period">AM</small></time>
       </div>
       <div class="status">
         <div><span id="label">BWI arrival</span><span id="delay">1 min late</span></div>
@@ -239,52 +242,41 @@ options.addEventListener('change',()=>{
   render();
 });
 
-// Individual lamps on the arrival board. The accessible time stays in the DOM.
-const glyphs = {
- '0':['01111110','11111111','11000011','11000011','11000011','11000011','11000011','11000011','11000011','11000011','11111111','01111110'],
- '1':['000110','001110','011110','110110','000110','000110','000110','000110','000110','000110','111111','111111'],
- '2':['01111110','11111111','11000011','00000011','00000111','00001110','00011100','00111000','01110000','11100000','11111111','11111111'],
- '3':['01111110','11111111','11000011','00000011','00000111','00111110','00111110','00000111','00000011','11000011','11111111','01111110'],
- '4':['00001110','00011110','00011110','00110110','01100110','01100110','11000110','11111111','11111111','00000110','00000110','00000110'],
- '5':['11111111','11111111','11000000','11000000','11111110','11111111','00000011','00000011','00000011','11000011','11111111','01111110'],
- '6':['00111110','01111111','11100001','11000000','11000000','11111110','11111111','11000011','11000011','11000011','11111111','01111110'],
- '7':['11111111','11111111','00000011','00000110','00000110','00001100','00001100','00011000','00011000','00110000','00110000','00110000'],
- '8':['01111110','11111111','11000011','11000011','11000011','01111110','01111110','11000011','11000011','11000011','11111111','01111110'],
- '9':['01111110','11111111','11000011','11000011','11000011','11111111','01111111','00000011','00000011','10000111','11111110','01111100'],
- ':':['00','00','00','11','11','00','00','11','11','00','00','00'],
- 'A':['01110','10001','10001','11111','10001','10001','10001'],
- 'P':['11110','10001','10001','11110','10000','10000','10000'],
- 'M':['10001','11011','10101','10101','10001','10001','10001']
-};
-let lastBoard='';
-function board(value){
-  if(lastBoard===value) return;
-  lastBoard=value;
-  const svg=byId('clock');
-  const [digits,period]=value.split(' ');
-  const NS='http://www.w3.org/2000/svg';
-  const draw=(tag,attrs,parent)=>{
-    const el=document.createElementNS(NS,tag);
-    for(const k in attrs)el.setAttribute(k,attrs[k]);
-    parent.appendChild(el);return el;
-  };
-  svg.replaceChildren();
-  const dark=draw('g',{fill:'#262621'},svg), bright=draw('g',{class:'lit'},svg);
-  function lamps(str,x,y,scale,space){
-    for(const c of str){
-      const g=glyphs[c];
-      for(let row=0;row<g.length;row++)for(let col=0;col<g[row].length;col++){
-        draw('circle',{cx:x+(col+.5)*scale,cy:y+(row+.5)*scale,r:.412*scale},g[row][col]==='1'?bright:dark);
-      }
-      x+=g[0].length*scale+space;
-    }
-    return x-space;
+// Measure the rendered face so the time fits in full, including AM or PM.
+const arrival=byId('arrival');
+function fitArrival(){
+  arrival.style.removeProperty('font-size');
+  const available=arrival.parentElement.clientWidth-4;
+  const width=arrival.getBoundingClientRect().width;
+  if(available>0 && width>available){
+    const px=parseFloat(getComputedStyle(arrival).fontSize);
+    arrival.style.fontSize=Math.floor(px*available/width)+'px';
   }
-  const end=lamps(digits,0,0,1,1.65);
-  const width=lamps(period,end+1.6,7.45,.65,.95);
-  svg.setAttribute('viewBox','0 0 '+width+' 12');
-  svg.removeAttribute('hidden');
-  byId('arrival').classList.add('sr');
+}
+if(document.fonts){
+  document.fonts.ready.then(fitArrival);
+  document.fonts.addEventListener?.('loadingdone',fitArrival);
+}
+if('ResizeObserver' in window){
+  let lastWidth=0;
+  new ResizeObserver(entries=>{
+    const width=entries[0].contentRect.width;
+    if(width!==lastWidth){lastWidth=width;fitArrival()}
+  }).observe(arrival.parentElement);
+}
+window.addEventListener('resize',fitArrival);
+let lastDisplay='';
+function renderTime(value,eta){
+  if(lastDisplay===value)return;
+  lastDisplay=value;
+  const [digits,period]=value.split(' ');
+  set('digits',digits);
+  set('period',period||'');
+  byId('period').hidden=!period;
+  arrival.classList.toggle('canceled',!period);
+  arrival.setAttribute('aria-label',value);
+  arrival.dateTime=new Date(eta).toISOString();
+  fitArrival();
 }
 function set(id,text){
   const el=byId(id);
@@ -305,12 +297,7 @@ function render(now=Date.now()){
   set('label',label);
   set('delay',cancelled||due&&!arrived?'':status);
   byId('delay').style.color=delta>0?'var(--amber)':'#a2dabc';
-  const value=formatTime(eta);
-  if(!cancelled)board(value);
-  set('arrival',cancelled?'Canceled':value);
-  byId('arrival').classList.toggle('sr',!cancelled);
-  byId('arrival').dateTime=new Date(eta).toISOString();
-  byId('clock').toggleAttribute('hidden',!!cancelled);
+  renderTime(cancelled?'Canceled':formatTime(eta),eta);
   const provider=fromApp?'Amtrak':'Amtraker';
   set('provider',fromApp?'Track train':'Amtraker');
   set('stamp','As of '+formatTime(reported));
