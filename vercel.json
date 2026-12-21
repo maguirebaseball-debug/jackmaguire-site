@@ -95,33 +95,8 @@
       "permanent": true
     },
     {
-      "source": "/2026/01/10/william-gaddis-recognitions-my-thoughts/",
-      "destination": "/blog/william-gaddis-recognitions/",
-      "permanent": true
-    },
-    {
-      "source": "/2026/01/10/william-gaddis-recognitions/",
-      "destination": "/blog/william-gaddis-recognitions/",
-      "permanent": true
-    },
-    {
-      "source": "/2026/01/12/sushi-lin-park-slope-omakase/",
-      "destination": "/blog/sushi-lin-park-slope-omakase/",
-      "permanent": true
-    },
-    {
       "source": "/2026/01/14/living-in-nyc-recommendations-from-year-one/",
       "destination": "/blog/living-in-nyc-recommendations-from-year-one/",
-      "permanent": true
-    },
-    {
-      "source": "/2026/01/21/wayla-thai-restaurant-nyc/",
-      "destination": "/blog/wayla-thai-restaurant-nyc/",
-      "permanent": true
-    },
-    {
-      "source": "/2026/01/24/how-i-use-ai-to-solve-everyday-problems/",
-      "destination": "/blog/how-i-use-ai-to-solve-everyday-problems/",
       "permanent": true
     },
     {
@@ -135,43 +110,13 @@
       "permanent": true
     },
     {
-      "source": "/2026/01/29/bahn-anh-em-best-banh-mi/",
-      "destination": "/blog/bahn-anh-em-best-banh-mi/",
-      "permanent": true
-    },
-    {
-      "source": "/2026/01/29/bahn-anh-em-has-the-best-banh-mi-bread-ive-ever-eaten/",
-      "destination": "/blog/bahn-anh-em-best-banh-mi/",
-      "permanent": true
-    },
-    {
       "source": "/2026/02/16/best-ovrride-snowboard-resorts-near-nyc/",
       "destination": "/blog/best-ovrride-snowboard-resorts-near-nyc/",
       "permanent": true
     },
     {
-      "source": "/2026/02/20/dallas-casual-dining-2026-consensus-picks/",
-      "destination": "/blog/dallas-casual-dining-2026-consensus-picks/",
-      "permanent": true
-    },
-    {
-      "source": "/2026/02/20/five-recommended-nyc-counter-service-dumpling-spots/",
-      "destination": "/blog/five-recommended-nyc-counter-service-dumpling-spots/",
-      "permanent": true
-    },
-    {
       "source": "/causal-inference-with-AI-for-beginners/",
       "destination": "/causal-inference-with-ai-for-beginners/",
-      "permanent": true
-    },
-    {
-      "source": "/2026/02/25/mutual-parasociality-friendships-digital-world/",
-      "destination": "/blog/mutual-parasociality-friendships-digital-world/",
-      "permanent": true
-    },
-    {
-      "source": "/2026/02/25/nyc-weekday-lunch-deals-by-borough/",
-      "destination": "/blog/nyc-weekday-lunch-deals-by-borough/",
       "permanent": true
     },
     {
@@ -205,11 +150,6 @@
       "permanent": true
     },
     {
-      "source": "/2026/01/28/the-only-place-skunk-cabbage-ever-lived/",
-      "destination": "/blog/the-only-place-skunk-cabbage-ever-lived/",
-      "permanent": true
-    },
-    {
       "source": "/all-writing/",
       "destination": "/blog/",
       "permanent": true
@@ -235,23 +175,8 @@
       "permanent": true
     },
     {
-      "source": "/book-recommendations/",
-      "destination": "/recommendations/books/",
-      "permanent": true
-    },
-    {
       "source": "/nyc-restaurant-recommendations/",
       "destination": "/recommendations/nyc-restaurants/",
-      "permanent": true
-    },
-    {
-      "source": "/itineraries/central-europe/",
-      "destination": "/blog/central-europe-itinerary/",
-      "permanent": true
-    },
-    {
-      "source": "/itineraries/nyc-euro/",
-      "destination": "/blog/nyc-euro-esque-day-itinerary/",
       "permanent": true
     }
   ]

@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const blogDir = join(root, 'src/pages/blog');
 const pagesDir = join(root, 'src/pages');
 /** Root-level article pages registered in standaloneBlogPosts (not under /blog/). */
-const rootArticleFiles = ['blinded-world-cup-2026.astro', 'Travellist.astro', 'bottleneck.astro', 'birding.astro'];
+const rootArticleFiles = ['Travellist.astro', 'birding.astro'];
 const distRoot = existsSync(join(root, 'dist/client')) ? join(root, 'dist/client') : join(root, 'dist');
 const distHome = join(distRoot, 'index.html');
 const distBlogIndex = join(distRoot, 'blog/index.html');

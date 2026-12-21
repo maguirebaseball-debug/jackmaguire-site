@@ -20,9 +20,6 @@ const defaultRelatedRecommendationLinks = [
 				{ href: '/recommendations/nyc-pastrami/', label: 'NYC pastrami ranking' },
 			]
 		: []),
-	...(tags.includes('books') || tags.includes('philosophy') || tags.includes('essays')
-		? [{ href: '/recommendations/books/', label: 'recommended books' }]
-		: []),
 ];
 const relatedRecommendationLinks = relatedLinks ?? defaultRelatedRecommendationLinks;
 ---

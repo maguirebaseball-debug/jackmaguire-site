@@ -14,12 +14,7 @@ export default defineConfig({
 	output: 'static',
 	adapter: vercel(),
 	redirects: {
-		'/2026/01/10/william-gaddis-recognitions-my-thoughts/': '/blog/william-gaddis-recognitions/',
 		'/all-writing/': '/blog/',
-		'/nycworldcupopenervenues/': '/worldcupnyc2026/',
-		'/tabetome/': '/blog/tabetome/',
-		'/itineraries/central-europe/': '/blog/central-europe-itinerary/',
-		'/itineraries/nyc-euro/': '/blog/nyc-euro-esque-day-itinerary/',
 	},
 	vite: {
 		plugins: [tailwindcss()],

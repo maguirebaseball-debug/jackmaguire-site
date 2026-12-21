@@ -7,16 +7,14 @@ import { SITE_TITLE } from '../consts';
 const lastUpdated = 'May 28, 2026';
 const recommendationHubs = [
 	{ name: 'NYC Restaurants', url: '/recommendations/nyc-restaurants/' },
-	{ name: 'NYC Underrated Places', url: '/recommendations/nyc-underrated/' },
 	{ name: 'NYC Pastrami Ranking', url: '/recommendations/nyc-pastrami/' },
-	{ name: 'Books', url: '/recommendations/books/' },
 ];
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`Recommendations from Jack Maguire: NYC and Books`} description="A hub for Jack Maguire's restaurant and book recommendations." />
+		<BaseHead title={`Recommendations from Jack Maguire: NYC`} description="A hub for Jack Maguire's NYC restaurant recommendations." />
 		<script type="application/ld+json" set:html={JSON.stringify({
 			'@context': 'https://schema.org',
 			'@type': 'ItemList',
@@ -33,7 +31,7 @@ const recommendationHubs = [
 		<Header />
 		<main>
 			<h1>Recommendations</h1>
-			<p class="intro">Things I return to after actual use: places and books with enough signal to recommend directly.</p>
+			<p class="intro">Things I return to after actual use: places with enough signal to recommend directly.</p>
 			<p class="updated">Last updated: {lastUpdated}</p>
 
 				<section class="feature">
@@ -42,22 +40,10 @@ const recommendationHubs = [
 					<a href="/recommendations/nyc-restaurants/" class="section-link">View list →</a>
 				</section>
 
-				<section class="feature">
-					<h2>NYC Underrated Places</h2>
-					<p>A filtered directory of 2,100+ hidden gems — including restaurants, retail, parks, and museums — sourced from local discussions.</p>
-					<a href="/recommendations/nyc-underrated/" class="section-link">View directory →</a>
-				</section>
-
 			<section>
 				<h2>NYC Pastrami Ranking</h2>
 				<p>Aggregate ranking of 30 food blog lists to find the consensus best pastrami in the city.</p>
 				<a href="/recommendations/nyc-pastrami/" class="section-link">View ranking →</a>
-			</section>
-
-			<section>
-				<h2>Books</h2>
-				<p>Books worth your time and attention.</p>
-				<a href="/recommendations/books/" class="section-link">View list →</a>
 			</section>
 
 		</main>
