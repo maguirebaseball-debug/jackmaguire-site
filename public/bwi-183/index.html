@@ -137,6 +137,61 @@ h1{font:700 clamp(1.875rem,8.55vw,2.5rem)/1.15 var(--display);letter-spacing:-.0
 .train-link:hover,.train-link:active{color:var(--amber)}
 .service time{white-space:nowrap}
 @media(max-width:340px){.train-link{gap:5px}.service{font-size:.945rem}}
+.technical{display:flex;align-items:center;gap:12px;padding:11px 13px;margin-top:14px;min-height:62px;border-radius:14px;border:1px solid var(--line);background:#181a1c;letter-spacing:-.015em}
+.technical:hover,.technical:focus-visible{border-color:#777b80;background:#1e2022}
+.technical:active{background:#27292b}
+.technical strong,.technical small{display:block}
+.technical strong{font-size:1.04rem;font-weight:600;line-height:1.2}
+.technical small{font-size:.845rem;color:var(--mid);line-height:1.25;margin-top:3px}
+.technical .dial{flex:none;width:36px;height:36px;color:var(--amber)}
+.tech-copy{margin-right:auto}
+.tech-reading{text-align:right;white-space:nowrap;line-height:1}
+.tech-reading b{color:var(--amber);font:700 1.45rem/1 var(--display)}
+.tech-reading span{font-size:.84rem;font-weight:500}
+.technical .chevron{color:var(--amber)}
+#needle{transform-origin:20px 22px;transform:rotate(var(--angle,-120deg))}
+@media(prefers-reduced-motion:no-preference){
+ #needle{transition:transform .6s ease-in-out}
+}
+@media(max-width:370px){
+ .technical{gap:8px;padding:9px 10px}
+ .technical .dial{width:30px;height:30px}
+ .technical small{font-size:.8rem}
+ .technical strong{font-size:.985rem}
+}
+@media(max-width:319px){.technical .dial{display:none}}
+@media(max-height:790px){
+ main{--gap:clamp(14px,calc(9svh - 45px),24px)}
+ .technical{margin-top:10px;padding-block:8px;min-height:56px}
+}
+@media(max-height:710px){
+ main{--gap:14px}
+ .journey{padding-top:31px}
+ .scale{margin-top:9px}
+ .maps a{min-height:49px}
+}
+@media(max-height:625px) and (orientation:portrait){
+ main{--gap:10px;padding-block:calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-bottom))}
+ .technical{padding-block:6px;min-height:52px}
+ .journey{padding-top:29px}
+ .plan{padding-block:10px}
+ .directions{margin-top:7px}
+ .address{margin-top:2px;font-size:.935rem}
+ .scale{margin-top:7px}
+ .display{margin-bottom:0}
+}
+@media(min-width:550px) and (max-height:670px) and (orientation:landscape){
+ main>section:first-child{grid-row:1;grid-column:1;align-self:end}
+ .logistics{grid-column:2;grid-row:1/3;align-self:center}
+ .technical{grid-column:1;grid-row:2;align-self:start;gap:7px;margin-top:0;padding:7px 9px}
+ .technical .dial{width:27px;height:27px}
+ .technical strong{font-size:.98rem}
+ .technical small{font-size:.795rem}
+}
+@media(min-width:550px) and (max-width:699px) and (max-height:670px) and (orientation:landscape){
+ .technical{margin-top:12px}
+ .technical .dial{display:none}
+}
 </style>
 </head>
 <body>
@@ -191,6 +246,7 @@ h1{font:700 clamp(1.875rem,8.55vw,2.5rem)/1.15 var(--display);letter-spacing:-.0
       <div class="scale mono"><span>NYP</span><span id="remaining"></span><span>BWI</span></div>
     </div>
   </section>
+  <div class="logistics">
   <section class="plan" id="plan" aria-label="Departure estimate">
     <div>
       <div id="leaveLabel">Leave Finksburg by</div>
@@ -218,6 +274,22 @@ h1{font:700 clamp(1.875rem,8.55vw,2.5rem)/1.15 var(--display);letter-spacing:-.0
       </a>
     </div>
   </section>
+  </div>
+  <a class="technical" href="/bwi-183/train/">
+    <svg class="dial" viewBox="0 0 40 40" fill="none" stroke-linecap="round" aria-hidden="true">
+      <path d="M5.28 30.5a17 17 0 1 1 29.44 0" stroke="#656b72" stroke-width="2.6"/>
+      <path d="M28.5 7.28a17 17 0 0 1 6.22 23.22" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M8.74 28.5l1.73-1M7 22h2M8.74 15.5l1.73 1M13.5 10.74l1 1.73M20 9v2M26.5 10.74l-1 1.73M31.26 15.5l-1.73 1M33 22h-2M31.26 28.5l-1.73-1" stroke="#ced1d5" stroke-width="1.55"/>
+      <path id="needle" d="M20 10.5 21.45 22h-2.9Z" fill="currentColor"/>
+      <circle cx="20" cy="22" r="2.85" fill="currentColor"/>
+    </svg>
+    <span class="tech-copy"><strong>Technical details</strong><small>Amfleet I · Car 82709</small></span>
+    <span class="tech-reading" id="tech-speed" hidden>
+      <b id="tech-mph"></b> <span>mph</span>
+      <small id="tech-time"></small>
+    </span>
+    <svg class="icon chevron" width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="m5 4 6 6-6 6"/></svg>
+  </a>
 </main>
 <script>
 'use strict';
@@ -248,7 +320,8 @@ function readFeed(data, now) {
     const eta=Date.parse(stop.arr);
     if(!Number.isFinite(eta)||eta<at('09:30')||eta>at('23:59'))continue;
     const arrived=/^(arrived|departed|completed)$/i.test(stop.status) && eta<=now+minute;
-    return {eta,reported,arrived};
+    const speed=Number.isFinite(t.velocity)&&t.velocity>=0&&t.velocity<160?t.velocity:null;
+    return {eta,reported,arrived,speed};
   }
 }
 function adopt(next){
@@ -314,7 +387,20 @@ function duration(m){
   const h=Math.floor(m/60);
   return [(h?h+'h':''),(m%60||!h?m%60+'m':'')].filter(Boolean).join(' ');
 }
+function renderSpeed(now){
+  const {speed,reported,eta,arrived,cancelled}=info;
+  const speedBox=byId('tech-speed');
+  const show=Number.isFinite(speed)&&speed>=0&&speed<160&&reported>=departure&&
+    reported<=now+minute&&now-reported<=10*minute&&now<eta&&!arrived&&!cancelled;
+  speedBox.hidden=!show;
+  const angle=show?Math.min(1,speed/125)*240-120:-120;
+  byId('needle').style.setProperty('--angle',angle+'deg');
+  if(!show)return;
+  set('tech-mph',String(Math.round(speed)));
+  set('tech-time',formatTime(reported));
+}
 function render(now=Date.now()){
+  renderSpeed(now);
   const {eta,reported,arrived,fromApp,cancelled}=info;
   const stale=now-reported>10*minute;
   const due=now>=eta;
