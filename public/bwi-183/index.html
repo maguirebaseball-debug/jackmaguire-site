@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+  <meta name="theme-color" content="#101112">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>BWI Rail Station · Train 183</title>
+  <meta name="description" content="Dec 21 • Northeast Regional 183. Pickup at the main entrance, 7 Amtrak Way.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101112'/%3E%3Crect x='7' y='4' width='18' height='20' rx='5' fill='%23ffc14e'/%3E%3Cpath stroke='%23101112' stroke-width='7' d='M10 13h12'/%3E%3Cpath stroke='%23ffc14e' stroke-width='2' d='M12 22l-5 6m13-6 5 6'/%3E%3C/svg%3E">
+  <style>
+*{box-sizing:border-box}
+:root{--paper:#101112;--bright:#f4f5f6;--mid:#b4b7bb;--line:#343638;--amber:#ffc151;color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--bright);font:1rem/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body,main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+main{--gap:clamp(21px,3.8svh,36px);width:min(100%,490px);min-height:min(100svh,810px);align-self:center;padding:calc(22px + env(safe-area-inset-top)) clamp(21px,6.3vw,32px) calc(22px + env(safe-area-inset-bottom));}
+[hidden]{display:none!important}
+p,h1{margin:0}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a:focus-visible,.adjust:focus-within{outline:2px solid white;outline-offset:3px}
+.icon{flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;text-transform:uppercase;font-size:.875rem;letter-spacing:.05em}
+.service,.status,.scale,.plan,.directions,.maps,.maps a,.adjust{display:flex;align-items:center}
+.service{gap:.55rem;font-size:1.05rem;font-weight:550;letter-spacing:-.025em}
+.service svg{color:var(--amber)}
+.service time{margin-left:auto;color:var(--mid);font-weight:500}
+.service b{font-weight:700}
+.display{margin:var(--gap) 0 10px;position:relative}
+#arrival{display:block;font-size:clamp(3rem,17vw,5rem);color:var(--amber);line-height:1.1}
+#arrival.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#clock{display:block;width:100%;height:auto;overflow:visible;color:var(--amber)}
+.lit{fill:currentColor;filter:drop-shadow(0 0 .28px #ffb12e55)}
+.status,.plan,.scale{justify-content:space-between}
+.status{font-size:.94rem;letter-spacing:-.016em;gap:3px;min-height:44px}
+.status>div{font-weight:500}
+#delay{color:var(--amber);margin-left:.5em;display:inline-block}
+#delay:empty{margin:0}
+#source{font-size:.82rem;text-align:right;line-height:1.35;color:var(--mid);padding:5px 0}
+#provider{color:var(--bright);text-decoration:underline;text-decoration-color:#65686b;text-underline-offset:3px}
+#stamp{display:block;white-space:nowrap;margin-top:2px;color:var(--mid)}
+#source:hover,.adjust:hover{color:white}
+.journey{padding-top:calc(var(--gap) + 23px);margin-bottom:var(--gap)}
+.track{position:relative;height:3px;margin:0 5px;background:#45484c;border-radius:2px}
+.track:before,.track:after{content:"";position:absolute;top:50%;width:7px;height:7px;box-shadow:0 0 0 2px var(--paper);background:var(--paper);border:2px solid #d9dadd;border-radius:50%;transform:translateY(-50%);z-index:2}
+.track:before{left:-5px;background:var(--amber);border-color:var(--amber)}
+.track:after{right:-5px}
+.arrived .track:after{background:var(--amber);border-color:var(--amber)}
+#covered{height:100%;background:var(--amber);width:0}
+#engine{width:clamp(62px,21vw,90px);position:absolute;bottom:3px;left:0;transform:translateX(-100%);pointer-events:none}
+#engine svg{display:block;width:100%;height:auto}
+.scale{margin-top:12px;color:var(--mid);font-weight:500}
+#remaining{color:var(--bright);letter-spacing:.015em;text-transform:none}
+.plan{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:calc(var(--gap) * .8) 0;gap:6px}
+#leaveLabel{font-size:1.125rem;font-weight:550;letter-spacing:-.025em}
+.adjust{display:inline-flex;gap:7px;position:relative;font-size:.91rem;color:var(--mid);min-height:44px;margin:-7px 0 -12px;cursor:pointer}
+.adjust select{position:absolute;inset:0;width:100%;height:100%;font-size:1rem;opacity:0;cursor:pointer}
+#leave{white-space:nowrap;font-size:clamp(1.65rem,8.5vw,2.5rem);font-weight:550;letter-spacing:-.05em;line-height:1.1}
+#leave small{font-size:.5em;letter-spacing:-.02em}
+.pickup{margin-top:var(--gap)}
+h1{font-size:clamp(1.65rem,7.3vw,2.2rem);line-height:1.15;font-weight:620;letter-spacing:-.04em}
+.address{color:#d0d2d4;letter-spacing:-.012em;margin-top:5px;text-wrap:pretty}
+.directions{margin-top:calc(var(--gap) * .72);gap:12px;font-size:1rem;line-height:1.45;color:#d0d2d4;letter-spacing:-.015em}
+.directions .icon{color:var(--amber)}
+.directions b{color:var(--bright);font-weight:650}
+.maps{gap:10px;margin-top:var(--gap)}
+.maps a{justify-content:center;gap:8px;min-height:57px;flex:1;background:#26282a;border:1px solid #3c3e40;font-weight:600;letter-spacing:-.02em;border-radius:14px;transition:background .15s,transform .15s;padding:12px 4px;text-align:center}
+.maps a:first-child{background:var(--amber);color:#15120e;border-color:var(--amber)}
+.maps a:active{transform:scale(.97)}
+@media (hover:hover){.maps a:hover{filter:brightness(1.13)}}
+@media(max-width:370px){
+  main{padding-inline:17px}
+  .service{font-size:1rem;gap:.33rem}
+  .status{font-size:.875rem}
+  #source{font-size:.78rem}
+  .maps a{gap:5px}
+  .maps .icon{width:17px}
+  .directions{gap:8px}
+  #leaveLabel{font-size:1.03rem}
+}
+@media(max-width:340px){
+  .maps .icon{display:none}
+  .directions .icon{display:none}
+  .service time{font-size:.775rem}
+  #leave{font-size:1.5rem}
+}
+@media(max-height:710px){
+  main{--gap:19px;padding-block:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-bottom))}
+  .display{margin-bottom:3px}
+  .maps a{min-height:53px}
+  .journey{padding-top:34px}
+}
+@media(max-height:600px){
+  main{--gap:14px}
+  #clock{max-height:76px}
+  .directions{margin-top:10px}
+  .maps a{min-height:48px}
+}
+@media (prefers-reduced-motion:no-preference){
+  #engine{transition:left 1s ease-out}
+  #covered{transition:width 1s ease-out}
+}
+@media(min-width:700px) and (max-height:670px) and (orientation:landscape){
+  main{display:grid;width:min(100%,960px);grid-template-columns:1fr 1fr;align-content:center;gap:0 36px;padding:18px 26px}
+  main>section:first-child{grid-row:1/3;align-self:center}
+  .plan{border-top:0;padding-top:0}
+  .maps .icon{display:none}
+  #leave{font-size:1.8rem}
+  .directions{gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+  <section aria-label="Train arrival">
+    <div class="service">
+      <svg width="23" height="24" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+        <rect x="4.5" y="2" width="15" height="16.8" rx="4"/><path d="M4.5 11.8h15M12 6v5.6M5 6h14M8.7 19l-3 3m9.6-3 3 3M8 21h8"/><path stroke-width="2.4" d="M8.3 15.3h.1m7.2 0h.1"/>
+      </svg>
+      <span>Northeast Regional <b>183</b></span>
+      <time class="mono" datetime="2026-12-21">Dec 21</time>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="display">
+        <time id="arrival" datetime="2026-12-21T10:32:00-05:00">10:32 AM</time>
+        <svg id="clock" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" hidden></svg>
+      </div>
+      <div class="status">
+        <div><span id="label">BWI arrival</span><span id="delay">1 min late</span></div>
+        <a id="source" href="https://amtraker.com/trains/183/21" aria-label="Track train 183 on Amtraker. Amtrak estimate at 7:24 AM."><span id="provider">Track train</span><span id="stamp">As of 7:24 AM</span></a>
+      </div>
+    </div>
+    <div class="journey">
+      <div class="track" aria-hidden="true">
+        <div id="covered"></div>
+        <div id="engine">
+          <svg viewBox="0 0 94 33" width="94" height="33" fill="none">
+            <defs>
+              <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#fff"/><stop offset=".43" stop-color="#d7dbdf"/><stop offset="1" stop-color="#85898e"/>
+              </linearGradient>
+            </defs>
+            <g fill="#85898e">
+              <path d="M1 25h85v3H1zm46-14 3-3h15l3 3zM71 11V8h5l4 3"/>
+              <path d="M56 8 49 3h9l-4 5M47 3h14" stroke="#adb1b4" fill="none" stroke-linejoin="round" stroke-width="1.3"/>
+            </g>
+            <path d="M1 12h33v14H1a1 1 0 0 1-1-1V13zm37-1h41q3 0 5 3l7 9q1 3-2 3H38z" fill="url(#steel)"/>
+            <path stroke="#e7ebee" d="M34 20h4"/>
+            <path d="M0 15h34v6H0zm77-2h5.4l4.6 6H77zM40 13h5v6h-5zm30 0h5v6h-5z" fill="#24272b"/>
+            <path d="M48 14h19m-19 2h19m-19 2h19" stroke="#81868b"/>
+            <path d="M0 23h34m4 0h43l5-2h3" stroke="#ed9e2b" stroke-width="2"/>
+            <path d="M4 18h20" stroke="#ffe0a2" stroke-width="3" stroke-dasharray="4 2"/>
+            <path d="M28 14v11m11 0V12" stroke="#535960"/>
+            <path d="M87 22h3" stroke="#fff8d6" stroke-width="2"/>
+            <path d="M4 29h9m9 0h8m13 0h10m20 0h10" stroke="#62676a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M5 29h8m10 0h8m13 0h10m20 0h10" stroke="#191b1f" stroke-width="2" stroke-dasharray="2 4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="scale mono"><span>NYP</span><span id="remaining"></span><span>BWI</span></div>
+    </div>
+  </section>
+  <section class="plan" id="plan" aria-label="Departure estimate">
+    <div>
+      <div id="leaveLabel">Leave Finksburg by</div>
+      <label class="adjust" for="minutes">
+        <span id="estimate">45 min drive estimate</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" class="icon" aria-hidden="true"><path d="M10 4l2 2M3 11l-1 3 3-1 9-9-2-2z"/></svg>
+        <select id="minutes" aria-label="Change estimated drive time in minutes"><option value="45">45 min from Finksburg</option></select>
+      </label>
+    </div>
+    <strong id="leave" aria-live="polite">9:47 <small>AM</small></strong>
+  </section>
+  <section class="pickup" aria-label="Pickup location">
+    <h1>BWI Rail Station</h1>
+    <p class="address">7 Amtrak Way · Outside the main entrance</p>
+    <div class="directions">
+      <svg width="25" height="25" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 21V3m4 18v-2m0-4v-2m0-4V7m4 14v-4c0-6 6-5 6-11V3m-4 4 4-4 3 4"/></svg>
+      <p>On I-195 E, take <b>Exit 1B</b> to MD 170 S.<br>Turn right on Amtrak Way.</p>
+    </div>
+    <div class="maps">
+      <a id="google" href="https://www.google.com/maps/dir/?api=1&amp;destination=7%20Amtrak%20Way%2C%20Baltimore%2C%20MD%2021240&amp;travelmode=driving" aria-label="Drive to the rail station with Google Maps">
+        <svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Google Maps
+      </a>
+      <a id="apple" href="https://maps.apple.com/?daddr=7%20Amtrak%20Way%2C%20Baltimore%2C%20MD%2021240&amp;dirflg=d" aria-label="Drive to the rail station with Apple Maps">
+        <svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg>Apple Maps
+      </a>
+    </div>
+  </section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const minute = 60000;
+const at = s => Date.parse('2026-12-21T'+s+':00-05:00');
+const scheduled = at('10:31'), departure = at('07:25');
+const first = { eta:at('10:32'), reported:at('07:24'), arrived:false, fromApp:true };
+const key = 'bwi183:2026-12-21';
+const fmt = new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York',hour12:true});
+const formatTime = ts => fmt.format(ts).replace(/\s+/g,' ');
+let info = first, drive = 45, fetching = false, lastAttempt = 0;
+const options = byId('minutes');
+const maps = document.querySelector('.maps');
+if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) maps.prepend(byId('apple'));
+
+function readFeed(data, now) {
+  const items = data && data['183'];
+  if(!Array.isArray(items)) return;
+  for(const t of items){
+    if(t?.trainID!=='183-21'||!Array.isArray(t.stations)) continue;
+    const origin=t.stations.find(s=>s.code==='NYP');
+    const stop=t.stations.find(s=>s.code==='BWI');
+    if(Date.parse(origin?.schDep)!==departure || Date.parse(stop?.schArr)!==scheduled) continue;
+    const reported=Date.parse(t.lastValTS);
+    if(!Number.isFinite(reported)||reported<first.reported||reported>now+minute*2)continue;
+    if(/cancel|skipp|bypass/i.test([t.trainState,stop.status,stop.arrCmnt].join(' '))) return {reported,eta:scheduled,cancelled:true};
+    const eta=Date.parse(stop.arr);
+    if(!Number.isFinite(eta)||eta<at('09:30')||eta>at('23:59'))continue;
+    const arrived=/^(arrived|departed|completed)$/i.test(stop.status) && eta<=now+minute;
+    return {eta,reported,arrived};
+  }
+}
+function adopt(next){
+  if(!next||next.reported<info.reported||info.arrived)return;
+  info=next;
+  try{localStorage.setItem(key,JSON.stringify(info))}catch{}
+}
+try{
+  const old = JSON.parse(localStorage.getItem(key));
+  if(old && Number.isFinite(old.reported) && old.reported<=Date.now()+minute && Number.isFinite(old.eta) && old.eta>at('09:30') && old.eta<=at('23:59')) adopt(old);
+  const stored=Number(localStorage.getItem(key+':drive'));
+  if(stored>0 && stored<=120 && stored%5===0) drive=stored;
+}catch{}
+options.replaceChildren();
+for(let n=5;n<=120;n+=5) options.add(new Option(n===45?'45 min from Finksburg':n+' min drive',n,false,n===drive));
+options.addEventListener('change',()=>{
+  drive=Number(options.value);
+  try{localStorage.setItem(key+':drive',drive)}catch{}
+  render();
+});
+
+// Individual lamps on the arrival board. The accessible time stays in the DOM.
+const glyphs = {
+ '0':['01111110','11111111','11000011','11000011','11000011','11000011','11000011','11000011','11000011','11000011','11111111','01111110'],
+ '1':['000110','001110','011110','110110','000110','000110','000110','000110','000110','000110','111111','111111'],
+ '2':['01111110','11111111','11000011','00000011','00000111','00001110','00011100','00111000','01110000','11100000','11111111','11111111'],
+ '3':['01111110','11111111','11000011','00000011','00000111','00111110','00111110','00000111','00000011','11000011','11111111','01111110'],
+ '4':['00001110','00011110','00011110','00110110','01100110','01100110','11000110','11111111','11111111','00000110','00000110','00000110'],
+ '5':['11111111','11111111','11000000','11000000','11111110','11111111','00000011','00000011','00000011','11000011','11111111','01111110'],
+ '6':['00111110','01111111','11100001','11000000','11000000','11111110','11111111','11000011','11000011','11000011','11111111','01111110'],
+ '7':['11111111','11111111','00000011','00000110','00000110','00001100','00001100','00011000','00011000','00110000','00110000','00110000'],
+ '8':['01111110','11111111','11000011','11000011','11000011','01111110','01111110','11000011','11000011','11000011','11111111','01111110'],
+ '9':['01111110','11111111','11000011','11000011','11000011','11111111','01111111','00000011','00000011','10000111','11111110','01111100'],
+ ':':['00','00','00','11','11','00','00','11','11','00','00','00'],
+ 'A':['01110','10001','10001','11111','10001','10001','10001'],
+ 'P':['11110','10001','10001','11110','10000','10000','10000'],
+ 'M':['10001','11011','10101','10101','10001','10001','10001']
+};
+let lastBoard='';
+function board(value){
+  if(lastBoard===value) return;
+  lastBoard=value;
+  const svg=byId('clock');
+  const [digits,period]=value.split(' ');
+  const NS='http://www.w3.org/2000/svg';
+  const draw=(tag,attrs,parent)=>{
+    const el=document.createElementNS(NS,tag);
+    for(const k in attrs)el.setAttribute(k,attrs[k]);
+    parent.appendChild(el);return el;
+  };
+  svg.replaceChildren();
+  const dark=draw('g',{fill:'#262621'},svg), bright=draw('g',{class:'lit'},svg);
+  function lamps(str,x,y,scale,space){
+    for(const c of str){
+      const g=glyphs[c];
+      for(let row=0;row<g.length;row++)for(let col=0;col<g[row].length;col++){
+        draw('circle',{cx:x+(col+.5)*scale,cy:y+(row+.5)*scale,r:.412*scale},g[row][col]==='1'?bright:dark);
+      }
+      x+=g[0].length*scale+space;
+    }
+    return x-space;
+  }
+  const end=lamps(digits,0,0,1,1.65);
+  const width=lamps(period,end+1.6,7.45,.65,.95);
+  svg.setAttribute('viewBox','0 0 '+width+' 12');
+  svg.removeAttribute('hidden');
+  byId('arrival').classList.add('sr');
+}
+function set(id,text){
+  const el=byId(id);
+  if(el.textContent!==text)el.textContent=text;
+}
+function duration(m){
+  const h=Math.floor(m/60);
+  return [(h?h+'h':''),(m%60||!h?m%60+'m':'')].filter(Boolean).join(' ');
+}
+function render(now=Date.now()){
+  const {eta,reported,arrived,fromApp,cancelled}=info;
+  const stale=now-reported>10*minute;
+  const due=now>=eta;
+  const past=now>at('23:59');
+  const label=cancelled?'BWI stop canceled':arrived?'Arrived at BWI':due||past?'Last BWI estimate':stale?'BWI ETA':'BWI arrival';
+  const delta=Math.round((eta-scheduled)/minute);
+  const status=delta===0?'On time':Math.abs(delta)+' min '+(delta>0?'late':'early');
+  set('label',label);
+  set('delay',cancelled||due&&!arrived?'':status);
+  byId('delay').style.color=delta>0?'var(--amber)':'#a2dabc';
+  const value=formatTime(eta);
+  if(!cancelled)board(value);
+  set('arrival',cancelled?'Canceled':value);
+  byId('arrival').classList.toggle('sr',!cancelled);
+  byId('arrival').dateTime=new Date(eta).toISOString();
+  byId('clock').toggleAttribute('hidden',!!cancelled);
+  const provider=fromApp?'Amtrak':'Amtraker';
+  set('provider',fromApp?'Track train':'Amtraker');
+  set('stamp','As of '+formatTime(reported));
+  const source=byId('source');
+  source.setAttribute('aria-label','Track train 183 on Amtraker. '+provider+' update at '+formatTime(reported)+'.');
+  source.title=provider+' update at '+formatTime(reported)+'. Track train 183 on Amtraker. Data licensed under ODC-By 1.0.';
+  const remaining=Math.ceil((eta-now)/minute);
+  set('remaining',cancelled?'Check train status':arrived?'Arrived':past?'Dec 21, 2026':due?'Arrival unconfirmed':duration(remaining).trim()+' left');
+  document.querySelector('.journey').classList.toggle('arrived',!!arrived);
+  // Time to arrival, not a GPS position. Leave a gap until arrival is reported.
+  const fraction=arrived?1:cancelled?0:Math.min(.97,Math.max(0,(now-departure)/(eta-departure)));
+  const rail=document.querySelector('.track').clientWidth, engine=byId('engine');
+  const edge=engine.offsetWidth;
+  const x=edge+(rail-edge)*fraction;
+  engine.style.left=x+'px';
+  byId('covered').style.width=fraction*100+'%';
+  byId('plan').hidden=!!(cancelled||due||arrived||past);
+  if(!byId('plan').hidden){
+    const when=eta-drive*minute;
+    set('leaveLabel',drive===45?'Leave Finksburg by':'Leave by');
+    set('estimate',drive+' min drive estimate');
+    const leave=byId('leave');
+    const timed=when>now;
+    const [time,ampm]=formatTime(when).split(' ');
+    if(leave.dataset.time!==String(timed?when:'now')){
+      leave.dataset.time=timed?when:'now';
+      leave.replaceChildren(document.createTextNode(timed?time+' ':'Now'));
+      if(timed){const small=document.createElement('small');small.textContent=ampm;leave.appendChild(small)}
+    }
+    if(!timed)set('leaveLabel',drive===45?'Leave Finksburg':'Leave');
+  }
+}
+async function refresh(){
+  const now=Date.now();
+  render(now);
+  if(fetching||document.hidden||now<first.reported||now>at('23:59')||info.arrived||now-lastAttempt<30000)return;
+  fetching=true;lastAttempt=now;
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),9000);
+  try{
+    const res=await fetch('https://api.amtraker.com/v3/trains/183',{signal:controller.signal,credentials:'omit',cache:'no-store'});
+    if(res.ok) adopt(readFeed(await res.json(),Date.now()));
+  }catch{/* Keep the last timestamped report until a newer one is available. */}
+  finally{clearTimeout(timer);fetching=false;render()}
+}
+window.addEventListener('resize',()=>render());
+window.addEventListener('online',refresh);
+window.addEventListener('pageshow',refresh);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+setInterval(refresh,60000);
+setInterval(()=>{if(!document.hidden)render()},10000);
+refresh();
+</script>
+</body>
+</html>
